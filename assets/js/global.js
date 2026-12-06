@@ -280,3 +280,6 @@ void main(){vec3 N=normalize(n);if(N.z<0.)N=-N;
     apply();
   });
 })();
+
+// Footer copyright year.
+document.querySelectorAll('[data-kitchen-year]').forEach(label => { label.textContent = new Date().getFullYear(); });
