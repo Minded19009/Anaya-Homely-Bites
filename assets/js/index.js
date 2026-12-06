@@ -1,69 +1,25 @@
-const dish = document.querySelector('#dish');
-const quantity = document.querySelector('#weight');
-const preferredDate = document.querySelector('#date');
-const today = new Date();
-const localDate = new Date(today.getTime() - today.getTimezoneOffset() * 60000);
-preferredDate.min = localDate.toISOString().slice(0,10);
-
-document.querySelectorAll('.pick').forEach(link => {
-  link.addEventListener('click', () => { dish.value = link.dataset.dish; });
-});
-document.querySelector('#enquiry').addEventListener('submit', event => {
-  event.preventDefault();
-  const lines = ['Hello Anaya Homely Bites! I’d like to enquire about a bulk order.', 'Dish: ' + dish.value];
-  if (quantity.value) lines.push('Requested quantity: ' + quantity.value + ' kg');
-  if (preferredDate.value) lines.push('Preferred date: ' + preferredDate.value);
-  lines.push('Please confirm availability and pricing.');
-  const chat = new URL(event.currentTarget.action);
-  chat.searchParams.set('text', lines.join('\n'));
-  window.location.assign(chat.href);
-});
-
-// Keep native disclosures usable before JavaScript loads.
-const faqRows = [];
-document.querySelectorAll('details[name="ordering-faq"]').forEach((detail, index) => {
-  const row = document.createElement('div');
-  row.className = 'faq-row';
-  const button = document.createElement('button');
-  button.type = 'button';
-  button.className = 'faq-trigger';
-  button.textContent = detail.querySelector('summary').textContent;
-  const icon = document.createElement('span');
-  icon.className = 'faq-icon';
-  icon.setAttribute('aria-hidden', 'true');
-  button.append(icon);
-  const panel = document.createElement('div');
-  panel.className = 'faq-body';
-  panel.id = 'answer-' + index;
-  button.setAttribute('aria-controls', panel.id);
-  const inner = document.createElement('div');
-  inner.append(detail.querySelector('p'));
-  panel.append(inner);
-  row.append(button, panel);
-  detail.replaceWith(row);
-  function setExpanded(expanded) {
-    button.setAttribute('aria-expanded', String(expanded));
-    panel.setAttribute('aria-hidden', String(!expanded));
-    row.classList.toggle('expanded', expanded);
+// Temporary destinations for the navigation-only review.
+(() => {
+  const chat='https://wa.me/923332467645';
+  const entries={
+    about:['About our kitchen','Anaya Homely Bites is our family’s home kitchen in Karachi. Ammi prepares whole dishes by the kilo.','Message the kitchen',chat],
+    menu:['Ammi’s Menu','Chicken biryani and tandoori chicken are available to enquire about by the kilo.','How to order by the kilo','#ordering'],
+    ordering:['Order by the kilo','Send your dish, preferred quantity and gathering date. Ammi’s kitchen will confirm availability and pricing.','Enquire on WhatsApp',chat],
+    reviews:['Reviews','Visit our customer highlight on Instagram.','View customer stories','https://www.instagram.com/stories/highlights/17937014454313559/'],
+    contact:['Contact','Speak to Anaya Homely Bites in Karachi on 0333-2467645.','Call the kitchen','tel:+923332467645']
+  };
+  const view=document.querySelector('#destination');
+  function route(){
+    const entry=entries[location.hash.slice(1)];
+    if(!entry){if(view.open)view.close();return;}
+    document.querySelector('#destination-title').textContent=entry[0];
+    document.querySelector('#destination-copy').textContent=entry[1];
+    const link=document.querySelector('#destination-link');
+    link.textContent=entry[2];link.href=entry[3];
+    if(!view.open)view.showModal();
   }
-  setExpanded(false);
-  faqRows.push(setExpanded);
-  button.addEventListener('click', () => {
-    const opening = button.getAttribute('aria-expanded') === 'false';
-    faqRows.forEach((update, other) => update(opening && other === index));
-  });
-});
-
-const weightOptions = document.querySelector('#weight-options');
-const weights = [...weightOptions.querySelectorAll('button')];
-function markQuantity() {
-  weights.forEach(button => button.setAttribute('aria-pressed',
-    String(Number(quantity.value) === Number(button.dataset.kg))));
-}
-weights.forEach(button => button.addEventListener('click', () => {
-  quantity.value = button.dataset.kg;
-  markQuantity();
-}));
-quantity.addEventListener('input', markQuantity);
-markQuantity();
-weightOptions.hidden = false;
+  view.querySelector('button').addEventListener('click',()=>view.close());
+  view.addEventListener('close',()=>{if(entries[location.hash.slice(1)])history.replaceState(null,'',location.href.split('#')[0]);});
+  window.addEventListener('hashchange',route);
+  route();
+})();

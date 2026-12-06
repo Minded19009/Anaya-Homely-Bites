@@ -165,3 +165,118 @@ void main(){vec3 N=normalize(n);if(N.z<0.)N=-N;
   if(replay){replay.hidden=false;replay.addEventListener('click',start);}
   start();
 })();
+
+/* Shared site navigation */
+(() => {
+  const wrap = document.querySelector('.menu-wrap');
+  if (!wrap) return;
+  const trigger = wrap.querySelector('button');
+  const mega = document.querySelector('#mega');
+  const menu = document.querySelector('#mobile');
+  const opener = document.querySelector('.burger');
+  const groups = menu.querySelector('nav');
+  const sub = document.querySelector('#sub');
+  const subToggle = document.querySelector('#mobile-menu');
+  const motion = matchMedia('(prefers-reduced-motion: reduce)');
+  const small = matchMedia('(max-width:860px)');
+  const hover = matchMedia('(hover:hover) and (pointer:fine)');
+  let closing = false;
+  let hovered = false;
+  const video = mega.querySelector('video');
+  function syncVideo() {
+    if (wrap.classList.contains('open') && !document.hidden && !motion.matches) {
+      video.play().catch(() => {});
+    } else {
+      video.pause();
+    }
+  }
+  document.addEventListener('visibilitychange', syncVideo);
+  motion.addEventListener('change', syncVideo);
+  function showMega(open) {
+    wrap.classList.toggle('open', open);
+    trigger.setAttribute('aria-expanded', String(open));
+    mega.inert = !open;
+    syncVideo();
+  }
+  wrap.addEventListener('pointerenter', () => {
+    if (hover.matches) { hovered = true; showMega(true); }
+  });
+  wrap.addEventListener('pointerleave', () => {
+    hovered = false;
+    if (!mega.contains(document.activeElement)) showMega(false);
+  });
+  trigger.addEventListener('click', () => {
+    showMega(hovered || !wrap.classList.contains('open'));
+    hovered = false;
+  });
+  wrap.addEventListener('focusout', event => {
+    if (!wrap.contains(event.relatedTarget)) showMega(false);
+  });
+  document.addEventListener('pointerdown', event => {
+    if (!wrap.contains(event.target)) showMega(false);
+  });
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && wrap.classList.contains('open')) {
+      showMega(false); trigger.focus();
+    }
+  });
+  mega.addEventListener('click', () => showMega(false));
+  function showSub(open) {
+    subToggle.setAttribute('aria-expanded', String(open));
+    sub.classList.toggle('active', open); sub.inert = !open;
+  }
+  subToggle.addEventListener('click', () => showSub(sub.inert));
+  opener.addEventListener('click', () => {
+    if (menu.open) return;
+    showMega(false); showSub(false); menu.showModal(); menu.scrollTop=0;
+    opener.setAttribute('aria-expanded','true');
+    document.documentElement.classList.add('nav-open');
+    if (motion.matches) return;
+    menu.animate([{clipPath:'circle(0% at 93% 5%)'},{clipPath:'circle(155% at 93% 5%)'}],
+      {duration:540,easing:'cubic-bezier(.2,.72,.24,1)'});
+    [...groups.children].filter(el=>el!==sub).forEach((el,index)=>{
+      el.animate([{opacity:0,transform:'translateY(17px) rotate(1.2deg)'},{opacity:1,transform:'none'}],
+        {duration:390,delay:95+index*47,fill:'backwards',easing:'cubic-bezier(.18,.9,.24,1)'});
+    });
+  });
+  async function closeMenu(link) {
+    if (!menu.open || closing) return;
+    closing = true;
+    if (!motion.matches && small.matches) {
+      await menu.animate([{opacity:1,transform:'none'},{opacity:0,transform:'translateY(-15px)'}],
+        {duration:200,easing:'ease-in'}).finished;
+    }
+    menu.close(); document.documentElement.classList.remove('nav-open');
+    opener.setAttribute('aria-expanded','false'); closing=false;
+    if (link) location.hash = link;
+  }
+  menu.querySelector('.close-mobile').addEventListener('click',()=>closeMenu());
+  menu.addEventListener('cancel',event=>{event.preventDefault();closeMenu();});
+  groups.addEventListener('click',event=>{
+    const link=event.target.closest('a');
+    if (link) {event.preventDefault();closeMenu(link.hash);}
+  });
+  small.addEventListener('change',()=>{showMega(false);if(!small.matches)closeMenu();});
+})();
+
+(() => {
+  const toggle = document.getElementById('theme-toggle');
+  if (!toggle) return;
+  const root = document.documentElement;
+  const system = matchMedia('(prefers-color-scheme: dark)');
+  let preference = root.dataset.theme;
+  function apply() {
+    const dark = (preference || (system.matches ? 'dark' : 'light')) === 'dark';
+    root.dataset.theme = dark ? 'dark' : 'light';
+    toggle.title = dark ? 'Switch to light mode' : 'Switch to dark mode';
+    toggle.setAttribute('aria-label', toggle.title);
+  }
+  apply();
+  toggle.hidden = false;
+  system.addEventListener('change', apply);
+  toggle.addEventListener('click', () => {
+    preference = root.dataset.theme === 'dark' ? 'light' : 'dark';
+    try { localStorage.setItem('anaya-theme', preference); } catch {}
+    apply();
+  });
+})();
