@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Anaya Homely Bites · Navigation preview</title><link rel="icon" href="assets/content/favicon/favicon-96x96.png"><script>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Anaya Homely Bites | Ammi’s Home Kitchen</title><link rel="icon" href="assets/content/favicon/favicon-96x96.png"><script>
 try {
   const saved = localStorage.getItem('anaya-theme');
   if (saved === 'light' || saved === 'dark') document.documentElement.dataset.theme = saved;
@@ -9,7 +9,26 @@ try {
 <div id="mega" class="mega" inert><div class="feature"><video muted playsinline loop preload="none" poster="assets/content/images/tandoori-small.webp" aria-label="Chicken biryani and tandoori chicken"><source src="assets/content/video/table.mp4" type="video/mp4"></video><em>From Ammi’s kitchen</em></div><div class="choices"><a href="#menu"><strong>Explore the menu</strong><span>Whole dishes from Ammi’s kitchen</span></a><a href="#ordering"><strong>Order by the kilo</strong><span>Plan quantities for your table</span></a></div></div></div><a href="#reviews">Reviews</a><a href="#contact">Contact</a></nav>
 <div class="bar-actions"><a href="tel:+923332467645" class="call">Call Now <span>↗</span></a><button class="burger" aria-label="Open navigation" aria-controls="mobile" aria-expanded="false"><b></b><b></b></button></div></header>
 <dialog id="mobile" aria-label="Site navigation"><div class="sheet"><div class="sheet-top"><img src="assets/content/images/anaya.webp" alt="Anaya Homely Bites"><button class="close-mobile" autofocus aria-label="Close navigation">×</button></div><nav aria-label="Mobile navigation"><a href="#home">Home</a><a href="#about">About</a><button id="mobile-menu" aria-controls="sub" aria-expanded="false">Ammi’s Menu <i></i></button><div id="sub" inert><div><a href="#menu">Explore the menu ↗</a><a href="#ordering">Order by the kilo ↗</a></div></div><a href="#reviews">Reviews</a><a href="#contact">Contact</a></nav><div class="sheet-foot"><span>Karachi, Pakistan</span><a class="call" href="tel:+923332467645">Call Now ↗</a></div></div></dialog>
-<main id="home" aria-label="Navigation preview backdrop"></main>
+<main id="home">
+  <section class="table-hero" aria-labelledby="hero-title">
+    <picture class="table-poster" aria-hidden="true">
+      <source media="(max-width: 720px) and (orientation: portrait)" srcset="assets/content/images/hero-portrait.webp">
+      <img src="assets/content/images/hero-wide.webp" alt="" fetchpriority="high">
+    </picture>
+    <video class="table-film" src="assets/content/video/hero-video.mp4" autoplay muted loop playsinline disablepictureinpicture disableremoteplayback aria-hidden="true"></video>
+    <div class="table-layout">
+      <div class="table-copy">
+        <p class="table-location">Home kitchen <span aria-hidden="true">/</span> Karachi</p>
+        <h1 id="hero-title">Gather around<br><em>Ammi’s table.</em></h1>
+        <p class="table-description">Chicken biryani, tandoori chicken and family favourites, cooked in Ammi’s kitchen. Order whole dishes by the kilo for your next gathering.</p>
+        <div class="table-actions">
+          <a class="table-menu" href="#menu">Explore Ammi’s menu <span aria-hidden="true">↗</span></a>
+          <a class="table-order" href="https://wa.me/923332467645?text=Hello%20Ammi%21%20I%27d%20like%20to%20plan%20a%20bulk%20order.">Plan an order <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
 <footer class="kitchen-footer" aria-label="Site footer">
   <div class="kf-shell">
     <div class="kf-invite">

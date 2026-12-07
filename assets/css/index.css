@@ -1,8 +1,92 @@
-#home{min-height:100vh;min-height:100svh;background:linear-gradient(180deg,#16140ee3,transparent 38%,#1c130c55),url('../content/images/biryani-table.webp') center/cover;display:flex;align-items:flex-end;justify-content:flex-end;padding:24px}
-#home .ahb-replay{color:white;background:#2d1e15aa;padding:9px 14px;border-radius:30px;cursor:pointer}
 #destination{border:0;background:#faf3e5;color:#33271e;padding:46px 34px 33px;width:min(90vw,440px);border-radius:14px}#destination::backdrop{background:#170f0bc9}#destination h1{font:36px Georgia;margin:10px 0}#destination p{line-height:1.6}#destination a{color:#7a412a}.dest-close{cursor:pointer;position:absolute;top:6px;right:6px;width:36px;height:36px;color:inherit;font-size:23px}
-@media(max-width:600px){#home{background-image:linear-gradient(180deg,#16140ed9,transparent 45%,#1c130c55),url('../content/images/biryani-table-mobile.webp')}}
-
 #destination { background:var(--panel);color:var(--panel-text); }
 [data-theme="dark"] #destination a { color:#f2c591; }
-[data-theme="dark"] #home { box-shadow:inset 0 0 0 100vmax rgb(12 10 8 / 37%); }
+
+.table-hero {
+  --shade: rgba(34, 22, 10, .79);
+  --edge: rgba(33, 22, 12, .08);
+  --accent: #ffe0a6;
+  --pill: #fff2d9;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  color: #fffaf1;
+  background: #39291e;
+}
+[data-theme="dark"] .table-hero {
+  --shade: rgba(17, 15, 13, .92);
+  --edge: rgba(18, 14, 12, .35);
+  --accent: #f2bb83;
+  --pill: #f4d5b3;
+}
+.table-poster, .table-poster img, .table-film, .table-hero::after {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+}
+.table-film { opacity: 0; transition: opacity .65s ease; }
+.table-film.is-ready { opacity: 1; }
+.table-hero::after {
+  content: "";
+  background: linear-gradient(180deg,#18120ddc,transparent 26%,transparent 65%,#15100bd9),
+    linear-gradient(90deg,var(--shade) 0%,var(--shade) 23%,var(--edge) 80%);
+}
+.table-layout {
+  position: relative;
+  z-index: 1;
+  box-sizing: border-box;
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: clamp(2.4rem,7vh,6rem);
+  padding: clamp(10rem,24vh,18rem) 6vw clamp(1.6rem,4vh,3.5rem);
+}
+.table-copy { max-width: 54rem; }
+.table-location {
+  margin: 0 0 1.4rem;
+  display: flex;
+  align-items: center;
+  gap: .8em;
+  font: 650 .72rem/1.4 system-ui,sans-serif;
+  text-transform: uppercase;
+  letter-spacing: .17em;
+  color: #fff2d8;
+}
+.table-location::before { content: ""; width: 2.6rem; height: 1px; background: currentColor; }
+.table-location span { opacity: .7; }
+#hero-title {
+  margin: 0;
+  font: 400 clamp(3.5rem,7.9vw,8.8rem)/.98 Georgia,serif;
+  letter-spacing: -.063em;
+  color: inherit;
+}
+#hero-title em { color: var(--accent); font-weight: 400; }
+.table-description { max-width: 46ch; margin: 1.45rem 0 1.65rem; font: 450 clamp(.98rem,1.15vw,1.18rem)/1.55 system-ui,sans-serif; }
+.table-actions { display: flex; align-items: center; gap: 1.6rem; flex-wrap: wrap; }
+.table-actions a { font: 650 .9rem/1.35 system-ui,sans-serif; }
+.table-actions a { display: inline-flex; align-items: center; gap: .85rem; text-decoration: none; }
+.table-actions span { transition: transform .24s ease; }
+.table-actions a:hover span { transform: translate(2px,-2px); }
+.table-menu { padding: .95rem 1.3rem; background: var(--pill); color: #302016; border-radius: 999px; transition: background .25s,box-shadow .25s; }
+.table-menu:hover { background: #fff8ec; box-shadow: 0 4px 20px #160c083d; }
+.table-order { min-height: 44px; color: inherit; text-decoration: underline !important; text-underline-offset: .42em; }
+.table-hero :focus-visible { outline: 2px solid white; outline-offset: 4px; }
+@media (max-width: 720px) {
+  .table-layout { padding: 9rem 6vw 1.5rem; gap: 2rem; }
+  .table-hero::after { background: linear-gradient(180deg,#17100bd9,transparent 24%,var(--shade) 55%,#1b140fea); }
+  #hero-title { font-size: clamp(3.3rem,12vw,5rem); }
+  .table-actions { gap: .75rem 1.1rem; }
+}
+@media (max-height: 550px) and (orientation: landscape) {
+  .table-layout { padding-top: 8rem; gap: 1.2rem; }
+  #hero-title { font-size: clamp(3rem,7vw,5rem); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .table-copy { animation: table-arrive .95s 2.65s cubic-bezier(.18,.72,.25,1) backwards; }
+  @keyframes table-arrive { from { opacity: 0; transform: translateY(15px); } }
+}

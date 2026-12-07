@@ -23,3 +23,9 @@
   window.addEventListener('hashchange',route);
   route();
 })();
+
+// Reveal the film once playback starts. The poster covers missing or blocked media.
+const heroFilm = document.querySelector('.table-film');
+heroFilm.addEventListener('playing', () => heroFilm.classList.add('is-ready'));
+heroFilm.addEventListener('error', () => heroFilm.classList.remove('is-ready'));
+if (!heroFilm.paused && heroFilm.readyState >= 2) heroFilm.classList.add('is-ready');
