@@ -229,3 +229,50 @@
   .kilo-steps h3 { margin-top: 0; }
   .kilo-steps p { margin: 0; max-width: 38ch; }
 }
+
+/* A continuous ribbon between the hero and the menu. */
+.dish-ribbon {
+  background: #f2e7d5;
+  color: #4e392c;
+  border-block: 1px solid #946d482e;
+  overflow: hidden;
+}
+[data-theme="dark"] .dish-ribbon { background: #2d251f; color: #f5dfbe; }
+.dish-ribbon-mask {
+  --edge: clamp(28px, 8vw, 150px);
+  -webkit-mask-image: linear-gradient(to right, transparent, black var(--edge), black calc(100% - var(--edge)), transparent);
+  mask-image: linear-gradient(to right, transparent, black var(--edge), black calc(100% - var(--edge)), transparent);
+}
+.dish-ribbon-track {
+  display: flex;
+  width: max-content;
+  padding-block: clamp(1rem, 2vw, 1.8rem);
+  animation: dish-ribbon-pass 32s linear infinite;
+}
+.dish-ribbon-group {
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  min-width: 16vw;
+  flex: none;
+}
+.dish-ribbon-group span {
+  display: inline-flex;
+  align-items: center;
+  gap: clamp(1rem, 2.3vw, 2.3rem);
+  padding-inline-start: clamp(1rem, 2.3vw, 2.3rem);
+  white-space: nowrap;
+  font: 550 clamp(1rem, 1.4vw, 1.35rem)/1.35 system-ui, sans-serif;
+}
+.dish-ribbon-group span::after {
+  content: "";
+  width: .28em;
+  height: .28em;
+  border-radius: 50%;
+  background: currentColor;
+  opacity: .65;
+}
+@keyframes dish-ribbon-pass {
+  /* One of eight equal groups passes per cycle. */
+  to { transform: translateX(-12.5%); }
+}
