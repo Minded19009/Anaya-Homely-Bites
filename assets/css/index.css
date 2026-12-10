@@ -194,3 +194,38 @@
   .ammi-spread { grid-template-columns: 1fr; max-width: 35rem; gap: 2rem; }
   .ammi-intro { max-width: none; }
 }
+
+.kilo {
+  --kilo-bg: #683927;
+  --kilo-ink: #fff5e5;
+  --kilo-accent: #f5c99a;
+  padding: clamp(3.5rem, 7vw, 7rem) 6vw;
+  color: var(--kilo-ink);
+  background: var(--kilo-bg);
+}
+[data-theme="dark"] .kilo {
+  --kilo-bg: #30231e;
+  --kilo-ink: #fff1df;
+  --kilo-accent: #efbd87;
+}
+.kilo-inner { max-width: 78rem; margin: auto; text-align: center; }
+.kilo h2 { margin: 0; font: 400 clamp(3rem, 6vw, 6.4rem)/1.04 Georgia, serif; letter-spacing: -.06em; }
+.kilo h2 em { display: inline-block; color: var(--kilo-accent); }
+.kilo-steps { display: grid; grid-template-columns: repeat(3, 1fr); padding: 0; margin: clamp(2rem,4vw,4rem) 0 2rem; list-style: none; }
+.kilo-steps li { padding: .5rem clamp(1rem,3vw,3rem); }
+.kilo-steps li + li { border-inline-start: 1px solid #e9c6a454; }
+.kilo-steps svg { width: 2.5rem; height: 2.5rem; fill: none; stroke: var(--kilo-accent); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.kilo-steps h3 { margin: .85rem 0 .5rem; font: 400 clamp(1.5rem,2.1vw,2rem)/1.12 Georgia, serif; }
+.kilo-steps p { max-width: 30ch; margin: auto; line-height: 1.55; }
+.kilo-order { display: inline-flex; align-items: center; justify-content: center; gap: 1rem; padding: 1rem 1.45rem; border-radius: 3rem; color: #362219; background: #ffedd0; font-weight: 700; text-decoration: none; }
+.kilo-order span { transition: transform .2s ease; }
+.kilo-order:hover span { transform: translate(2px,-2px); }
+.kilo-order:focus-visible { outline: 2px solid var(--kilo-ink); outline-offset: 5px; }
+@media (max-width: 720px) {
+  .kilo-inner { max-width: 35rem; text-align: start; }
+  .kilo-steps { grid-template-columns: 1fr; }
+  .kilo-steps li { display: grid; grid-template-columns: 2.5rem 1fr; gap: 1rem; padding: 1.2rem 0; }
+  .kilo-steps li + li { border-inline-start: 0; border-top: 1px solid #e9c6a454; }
+  .kilo-steps h3 { margin-top: 0; }
+  .kilo-steps p { margin: 0; max-width: 38ch; }
+}
