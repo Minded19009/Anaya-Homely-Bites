@@ -1,15 +1,23 @@
+// Reserve the overlay header’s actual height when centering the hero copy.
+const heroLayout = document.querySelector('.table-layout');
+const header = document.querySelector('.bar');
+function measureHeader() {
+  heroLayout.style.setProperty('--header-height', header.getBoundingClientRect().height + 'px');
+}
+measureHeader();
+new ResizeObserver(measureHeader).observe(header);
+
 // Temporary destinations for the navigation-only review.
 (() => {
   const chat='https://wa.me/923332467645';
   const entries={
-    about:['About our kitchen','Anaya Homely Bites is our family’s home kitchen in Karachi. Ammi prepares whole dishes by the kilo.','Message the kitchen',chat],
-    menu:['Ammi’s Menu','Chicken biryani and tandoori chicken are available to enquire about by the kilo.','How to order by the kilo','#ordering'],
     ordering:['Order by the kilo','Send your dish, preferred quantity and gathering date. Ammi’s kitchen will confirm availability and pricing.','Enquire on WhatsApp',chat],
     reviews:['Reviews','Visit our customer highlight on Instagram.','View customer stories','https://www.instagram.com/stories/highlights/17937014454313559/'],
     contact:['Contact','Speak to Anaya Homely Bites in Karachi on 0333-2467645.','Call the kitchen','tel:+923332467645']
   };
   const view=document.querySelector('#destination');
   function route(){
+    if (document.body.inert) return;
     const entry=entries[location.hash.slice(1)];
     if(!entry){if(view.open)view.close();return;}
     document.querySelector('#destination-title').textContent=entry[0];
@@ -20,6 +28,7 @@
   }
   view.querySelector('button').addEventListener('click',()=>view.close());
   view.addEventListener('close',()=>{if(entries[location.hash.slice(1)])history.replaceState(null,'',location.href.split('#')[0]);});
+  document.addEventListener('intro-finished', route);
   window.addEventListener('hashchange',route);
   route();
 })();

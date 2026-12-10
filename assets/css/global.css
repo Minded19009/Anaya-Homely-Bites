@@ -1,5 +1,5 @@
 /* Global kitchen intro. The approved page beneath is only the demo backdrop. */
-.ahb-loader{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;overflow:hidden;pointer-events:none;background:radial-gradient(ellipse at 48% 42%,#814024 0%,#572815 43%,#31170f 79%,#22120f 100%);animation:ahb-exit 3.45s both}
+.ahb-loader{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;overflow:hidden;pointer-events:auto;touch-action:none;background:radial-gradient(ellipse at 48% 42%,#814024 0%,#572815 43%,#31170f 79%,#22120f 100%);animation:ahb-exit 3.45s both}
 .ahb-field{position:absolute;width:min(1060px,116vw);height:min(670px,96vh);height:min(670px,96svh);left:50%;top:50%;transform:translate(-50%,-50%);perspective:850px}
 .ahb-orbit{position:absolute;inset:13% 6%;border:1px solid #e9b96b24;border-radius:50%;transform:rotate(-17deg)}
 .ahb-orbit:after{content:"";position:absolute;inset:4% -3%;border:1px solid #efc58818;border-radius:50%;transform:rotate(30deg)}
@@ -23,7 +23,7 @@
 @keyframes name-in{from{opacity:0;transform:translateX(14%) rotateY(17deg)}to{opacity:1;transform:none}}
 @keyframes line-in{from{opacity:0;transform:translateY(65%)}to{opacity:1;transform:none}}
 @media(max-width:580px){.ahb-field{height:min(650px,94svh)}.ahb-sign{width:53vw}.ahb-orbit{inset:15% 8%;transform:rotate(12deg)}}
-@media(prefers-reduced-motion:reduce){.ahb-loader{animation-duration:.25s}.ahb-lockup img,.ahb-line:after{animation:none}}
+
 .ahb-lockup > .ahb-mark{left:1.3547%;top:1.8598%;width:44.4054%}
 .ahb-lockup > .ahb-anaya{left:46.4626%;top:20.0286%;width:50.9282%}
 .ahb-lockup > .ahb-bites{left:48.1184%;top:65.0930%;width:43.3016%}
@@ -58,7 +58,7 @@ button[aria-expanded=true] i{transform:rotate(225deg)}
 #sub{display:grid;grid-template-rows:0fr;transition:grid-template-rows .32s}#sub.active{grid-template-rows:1fr}#sub>div{overflow:hidden;min-height:0}#sub a{display:block;padding:10px 15px;font-size:15px}
 .nav-open{overflow:hidden}.bar :focus-visible,.sheet :focus-visible{outline:2px solid #f1cb82;outline-offset:4px}
 @media(max-width:860px){.desktop{display:none}.bar{grid-template-columns:1fr auto;gap:10px}.burger{display:grid}.bar-actions{gap:8px}.bar .call{padding:9px 14px}}
-@media(prefers-reduced-motion:reduce){.mega,#sub,.sheet i,.bar a,.bar a:after{transition:none}}
+
 
 @property --ahb-border-angle {
   syntax: "<angle>";
@@ -110,10 +110,7 @@ button[aria-expanded=true] i{transform:rotate(225deg)}
   }
   .bar-actions .call:is(:hover,:focus-visible) span { transform: translate(2px,-2px); }
 }
-@media (min-width: 861px) and (prefers-reduced-motion: reduce) {
-  .bar-actions .call::before { animation: none; --ahb-border-angle: 35deg; }
-  .bar-actions .call, .bar-actions .call span { transition: none; }
-}
+
 
 :root {
   color-scheme: light;
@@ -182,6 +179,11 @@ button[aria-expanded=true] i{transform:rotate(225deg)}
 .kf-base {display:flex;justify-content:space-between;align-items:center;gap:15px;border-top:1px solid var(--foot-edge);padding:17px 48px 20px 0;color:var(--foot-soft)}
 .kf-base small,.kf-base a {font-size:12px}.kf-base a {padding:6px 0}
 @media(hover:hover){.kf-directory a:hover,.kf-base a:hover {color:var(--foot-accent);text-decoration:underline;text-underline-offset:4px}.kf-button:hover span{transform:rotate(45deg)}}
-@media(prefers-reduced-motion:no-preference){.kf-button span{transition:transform .28s ease}.kf-directory a{transition:color .2s}}
+.kf-button span{transition:transform .28s ease}.kf-directory a{transition:color .2s}
 @media(max-width:760px){.kf-invite {grid-template-columns:1fr;gap:20px}.kf-order{justify-self:start}.kf-directory{grid-template-columns:repeat(2,minmax(0,1fr));gap:25px 16px}.kf-directory a:not(.kf-logo){padding:8px 0}.kf-signature{height:15vw}.kf-shell{border-radius:16px}.kf-base{padding:14px 0 66px;flex-wrap:wrap}}
 @media(max-width:420px){.kf-directory{grid-template-columns:1fr 1fr}.kf-identity{grid-column:1/-1}.kf-directory nav:last-child{grid-column:1/-1}.kf-directory nav:last-child a{display:inline-block;margin-right:12px}.kf-base{gap:8px}}
+
+html:has(> body[inert]), html:has(dialog[open]) { overflow: hidden; }
+
+.sheet-top .close-mobile { display: grid; place-items: center; padding: 0; flex-shrink: 0; }
+.close-mobile svg { display: block; }

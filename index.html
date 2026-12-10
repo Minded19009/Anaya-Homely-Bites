@@ -3,12 +3,16 @@ try {
   const saved = localStorage.getItem('anaya-theme');
   if (saved === 'light' || saved === 'dark') document.documentElement.dataset.theme = saved;
 } catch {}
-</script><link rel="stylesheet" href="assets/css/global.css"><link rel="stylesheet" href="assets/css/index.css"><script defer src="assets/js/global.js"></script><script defer src="assets/js/index.js"></script></head><body><div class="ahb-loader" aria-hidden="true"><div class="ahb-field"><div class="ahb-orbit"></div><canvas class="ahb-ingredients"></canvas></div>
+</script><link rel="stylesheet" href="assets/css/global.css"><link rel="stylesheet" href="assets/css/index.css"><script defer src="assets/js/global.js"></script><script defer src="assets/js/index.js"></script></head><body><script>
+// Lock focus before the first link is parsed, including on slow connections.
+document.body.inert = true;
+setTimeout(() => { if (!document.body.hasAttribute('data-intro-managed')) document.body.inert = false; }, 4000);
+</script><div class="ahb-loader" aria-hidden="true"><div class="ahb-field"><div class="ahb-orbit"></div><canvas class="ahb-ingredients"></canvas></div>
 <div class="ahb-sign"><div class="ahb-lockup"><img class="ahb-mark" src="assets/content/preloader/mark.webp" alt=""><img class="ahb-anaya" src="assets/content/preloader/anaya.webp" alt=""><img class="ahb-bites" src="assets/content/preloader/bites.webp" alt=""></div><span class="ahb-line"></span></div></div><header class="bar"><a class="brand" href="#home" aria-label="Anaya Homely Bites home"><img src="assets/content/images/anaya.webp" alt="Anaya Homely Bites"></a>
 <nav class="desktop" aria-label="Main navigation"><a href="#home">Home</a><a href="#about">About</a><div class="menu-wrap"><button class="menu-trigger" aria-expanded="false" aria-controls="mega">Ammi’s Menu <i></i></button>
 <div id="mega" class="mega" inert><div class="feature"><video muted playsinline loop preload="none" poster="assets/content/images/tandoori-small.webp" aria-label="Chicken biryani and tandoori chicken"><source src="assets/content/video/table.mp4" type="video/mp4"></video><em>From Ammi’s kitchen</em></div><div class="choices"><a href="#menu"><strong>Explore the menu</strong><span>Whole dishes from Ammi’s kitchen</span></a><a href="#ordering"><strong>Order by the kilo</strong><span>Plan quantities for your table</span></a></div></div></div><a href="#reviews">Reviews</a><a href="#contact">Contact</a></nav>
 <div class="bar-actions"><a href="tel:+923332467645" class="call">Call Now <span>↗</span></a><button class="burger" aria-label="Open navigation" aria-controls="mobile" aria-expanded="false"><b></b><b></b></button></div></header>
-<dialog id="mobile" aria-label="Site navigation"><div class="sheet"><div class="sheet-top"><img src="assets/content/images/anaya.webp" alt="Anaya Homely Bites"><button class="close-mobile" autofocus aria-label="Close navigation">×</button></div><nav aria-label="Mobile navigation"><a href="#home">Home</a><a href="#about">About</a><button id="mobile-menu" aria-controls="sub" aria-expanded="false">Ammi’s Menu <i></i></button><div id="sub" inert><div><a href="#menu">Explore the menu ↗</a><a href="#ordering">Order by the kilo ↗</a></div></div><a href="#reviews">Reviews</a><a href="#contact">Contact</a></nav><div class="sheet-foot"><span>Karachi, Pakistan</span><a class="call" href="tel:+923332467645">Call Now ↗</a></div></div></dialog>
+<dialog id="mobile" aria-label="Site navigation"><div class="sheet"><div class="sheet-top"><img src="assets/content/images/anaya.webp" alt="Anaya Homely Bites"><button class="close-mobile" autofocus aria-label="Close navigation"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true" focusable="false"><path d="M4 4l10 10M14 4L4 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></div><nav aria-label="Mobile navigation"><a href="#home">Home</a><a href="#about">About</a><button id="mobile-menu" aria-controls="sub" aria-expanded="false">Ammi’s Menu <i></i></button><div id="sub" inert><div><a href="#menu">Explore the menu ↗</a><a href="#ordering">Order by the kilo ↗</a></div></div><a href="#reviews">Reviews</a><a href="#contact">Contact</a></nav><div class="sheet-foot"><span>Karachi, Pakistan</span><a class="call" href="tel:+923332467645">Call Now ↗</a></div></div></dialog>
 <main id="home">
   <section class="table-hero" aria-labelledby="hero-title">
     <picture class="table-poster" aria-hidden="true">
@@ -25,6 +29,59 @@ try {
           <a class="table-menu" href="#menu">Explore Ammi’s menu <span aria-hidden="true">↗</span></a>
           <a class="table-order" href="https://wa.me/923332467645?text=Hello%20Ammi%21%20I%27d%20like%20to%20plan%20a%20bulk%20order.">Plan an order <span aria-hidden="true">↗</span></a>
         </div>
+      </div>
+    </div>
+  </section>
+  <section class="dish-spread" id="menu" aria-labelledby="dish-heading">
+    <div class="dish-inner">
+      <header class="dish-intro">
+        <h2 id="dish-heading">What’s cooking<br><em>at Ammi’s?</em></h2>
+        <p>Choose a dish for your gathering. Tap a favourite to ask Ammi about quantities and availability.</p>
+      </header>
+      <div class="dish-grid">
+        <article class="dish-card">
+          <a href="https://wa.me/923332467645?text=Hello%20Ammi%21%20Is%20Chicken%20Biryani%20available%20to%20order%20by%20the%20kilo%3F" aria-label="Ask about Chicken Biryani on WhatsApp">
+            <div class="dish-photo"><img src="assets/content/images/menu-biryani.webp" loading="lazy" decoding="async" alt=""></div>
+            <div class="dish-name"><h3>Chicken Biryani</h3><span aria-hidden="true">↗</span></div>
+          </a>
+          <p>Long-grain rice layered with spiced chicken and browned onions.</p>
+        </article>
+        <article class="dish-card">
+          <a href="https://wa.me/923332467645?text=Hello%20Ammi%21%20Is%20Tandoori%20Chicken%20available%20to%20order%20by%20the%20kilo%3F" aria-label="Ask about Tandoori Chicken on WhatsApp">
+            <div class="dish-photo"><img src="assets/content/images/tandoori-small.webp" loading="lazy" decoding="async" alt=""></div>
+            <div class="dish-name"><h3>Tandoori Chicken</h3><span aria-hidden="true">↗</span></div>
+          </a>
+          <p>Charred edges, a spiced yoghurt marinade and a squeeze of lemon.</p>
+        </article>
+        <article class="dish-card">
+          <a href="https://wa.me/923332467645?text=Hello%20Ammi%21%20Is%20Chicken%20Karahi%20available%20to%20order%20by%20the%20kilo%3F" aria-label="Ask about Chicken Karahi on WhatsApp">
+            <div class="dish-photo"><img src="assets/content/images/chicken-karahi.webp" loading="lazy" decoding="async" alt=""></div>
+            <div class="dish-name"><h3>Chicken Karahi</h3><span aria-hidden="true">↗</span></div>
+          </a>
+          <p>Chicken in a thick tomato masala with slivers of fresh ginger.</p>
+        </article>
+        <article class="dish-card">
+          <a href="https://wa.me/923332467645?text=Hello%20Ammi%21%20Is%20Chana%20Dal%20available%20to%20order%20by%20the%20kilo%3F" aria-label="Ask about Chana Dal on WhatsApp">
+            <div class="dish-photo"><img src="assets/content/images/chana-dal.webp" loading="lazy" decoding="async" alt=""></div>
+            <div class="dish-name"><h3>Chana Dal</h3><span aria-hidden="true">↗</span></div>
+          </a>
+          <p>Golden split chickpeas finished with cumin and a red chilli tadka.</p>
+        </article>
+      </div>
+      <div class="dish-end"><a href="https://wa.me/923332467645?text=Hello%20Ammi%21%20Could%20you%20share%20the%20full%20menu%3F">Ask for the full menu <span aria-hidden="true">↗</span></a></div>
+    </div>
+  </section>
+  <section class="ammi-story" id="about" aria-labelledby="ammi-heading">
+    <div class="ammi-spread">
+      <div class="ammi-art">
+        <img src="assets/content/images/meet-ammi.webp" width="1200" height="960" loading="lazy" decoding="async" alt="A cookbook illustration of a mother seen from behind, stirring a copper pot beside her kitchen window.">
+      </div>
+      <div class="ammi-intro">
+        <h2 id="ammi-heading">Meet <em>Ammi.</em></h2>
+        <p class="ammi-lead">In our family, she’s Ammi. At Anaya Homely Bites, she’s the cook behind every order.</p>
+        <p>She cooks from her home kitchen in Karachi, making whole dishes for people gathering around one table. It might be a kilo of tandoori chicken for a family lunch, or a pot of biryani for a house full of guests.</p>
+        <p>Tell her who’s coming over and what you’d love to serve.</p>
+        <a class="ammi-chat" href="https://wa.me/923332467645?text=Hello%20Ammi%21%20I%27m%20planning%20a%20gathering%20and%20would%20love%20some%20help%20choosing%20dishes.">Talk to Ammi <span aria-hidden="true">↗</span></a>
       </div>
     </div>
   </section>

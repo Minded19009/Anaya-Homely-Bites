@@ -3,7 +3,6 @@
   const loader = document.querySelector('.ahb-loader');
   if (!loader) return;
   const canvas = loader.querySelector('canvas');
-  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const TAU = Math.PI * 2;
   const mix = (a,b,t) => a.map((v,i) => v + (b[i]-v)*t);
   const add = (a,b) => a.map((v,i) => v+b[i]);
@@ -144,10 +143,16 @@ void main(){vec3 N=normalize(n);if(N.z<0.)N=-N;
   let render,frame,timer;
   function stop(){
     cancelAnimationFrame(frame);clearTimeout(timer);loader.style.display='none';
+    if (document.body.inert) {
+      document.body.inert = false;
+      document.dispatchEvent(new Event('intro-finished'));
+    }
   }
   function start(){
+    document.body.dataset.introManaged = '';
+    document.body.inert = true;
     clearTimeout(timer);cancelAnimationFrame(frame);loader.style.display='';
-    if(reduced.matches){timer=setTimeout(stop,260);return;}
+    timer=setTimeout(stop,3550);
     const begin=performance.now();
     try{render??=makeRenderer();}catch{render=null;}
     function tick(now){
@@ -156,10 +161,8 @@ void main(){vec3 N=normalize(n);if(N.z<0.)N=-N;
       render?.(t);frame=requestAnimationFrame(tick);
     }
     tick(performance.now());
-    timer=setTimeout(stop,3550);
   }
   loader.addEventListener('animationend',e=>{if(e.target===loader)stop();});
-  document.addEventListener('keydown',e=>{if(e.key==='Escape'||e.key==='Tab')stop();});
   window.addEventListener('pageshow',e=>{if(e.persisted)stop();});
   const replay=document.querySelector('.ahb-replay');
   if(replay){replay.hidden=false;replay.addEventListener('click',start);}
@@ -177,21 +180,19 @@ void main(){vec3 N=normalize(n);if(N.z<0.)N=-N;
   const groups = menu.querySelector('nav');
   const sub = document.querySelector('#sub');
   const subToggle = document.querySelector('#mobile-menu');
-  const motion = matchMedia('(prefers-reduced-motion: reduce)');
   const small = matchMedia('(max-width:860px)');
   const hover = matchMedia('(hover:hover) and (pointer:fine)');
   let closing = false;
   let hovered = false;
   const video = mega.querySelector('video');
   function syncVideo() {
-    if (wrap.classList.contains('open') && !document.hidden && !motion.matches) {
+    if (wrap.classList.contains('open') && !document.hidden) {
       video.play().catch(() => {});
     } else {
       video.pause();
     }
   }
   document.addEventListener('visibilitychange', syncVideo);
-  motion.addEventListener('change', syncVideo);
   function showMega(open) {
     wrap.classList.toggle('open', open);
     trigger.setAttribute('aria-expanded', String(open));
@@ -231,7 +232,6 @@ void main(){vec3 N=normalize(n);if(N.z<0.)N=-N;
     showMega(false); showSub(false); menu.showModal(); menu.scrollTop=0;
     opener.setAttribute('aria-expanded','true');
     document.documentElement.classList.add('nav-open');
-    if (motion.matches) return;
     menu.animate([{clipPath:'circle(0% at 93% 5%)'},{clipPath:'circle(155% at 93% 5%)'}],
       {duration:540,easing:'cubic-bezier(.2,.72,.24,1)'});
     [...groups.children].filter(el=>el!==sub).forEach((el,index)=>{
@@ -242,7 +242,7 @@ void main(){vec3 N=normalize(n);if(N.z<0.)N=-N;
   async function closeMenu(link) {
     if (!menu.open || closing) return;
     closing = true;
-    if (!motion.matches && small.matches) {
+    if (small.matches) {
       await menu.animate([{opacity:1,transform:'none'},{opacity:0,transform:'translateY(-15px)'}],
         {duration:200,easing:'ease-in'}).finished;
     }
@@ -283,3 +283,4 @@ void main(){vec3 N=normalize(n);if(N.z<0.)N=-N;
 
 // Footer copyright year.
 document.querySelectorAll('[data-kitchen-year]').forEach(label => { label.textContent = new Date().getFullYear(); });
+
