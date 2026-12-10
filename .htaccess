@@ -1,6 +1,11 @@
 DirectoryIndex index.html
 Options -MultiViews
 RewriteEngine On
+ErrorDocument 404 /404.html
+
+# Direct visits to the error page also return 404.
+RewriteCond %{ENV:REDIRECT_STATUS} !^404$
+RewriteRule ^404(?:\.html)?/?$ - [R=404,L]
 
 # Only redirect explicit client requests, never internal rewrites.
 RewriteCond %{THE_REQUEST} \s/+index\.html[?\s] [NC]
