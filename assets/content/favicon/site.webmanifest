@@ -1,21 +1,24 @@
 {
-  "name": "Anaya Homely Bites PK",
-  "short_name": "Anaya Homely Bites PK",
+  "name": "Anaya Homely Bites",
+  "short_name": "Anaya Bites",
+  "lang": "en",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "theme_color": "#39291e",
+  "background_color": "#faf4e8",
   "icons": [
     {
-      "src": "/assets/content/img/favicon/web-app-manifest-192x192.png",
+      "src": "web-app-manifest-192x192.png",
       "sizes": "192x192",
       "type": "image/png",
-      "purpose": "maskable"
+      "purpose": "any"
     },
     {
-      "src": "/assets/content/img/favicon/web-app-manifest-512x512.png",
+      "src": "web-app-manifest-512x512.png",
       "sizes": "512x512",
       "type": "image/png",
-      "purpose": "maskable"
+      "purpose": "any"
     }
-  ],
-  "theme_color": "#000000",
-  "background_color": "#000000",
-  "display": "standalone"
+  ]
 }

@@ -276,3 +276,96 @@
   /* One of eight equal groups passes per cycle. */
   to { transform: translateX(-12.5%); }
 }
+
+.table-reviews {
+  --review-paper: #faf5ea;
+  --review-card: #fffaf2;
+  --review-ink: #392d25;
+  --review-line: #d9cdb9;
+  --review-accent: #864528;
+  color: var(--review-ink);
+  background: var(--review-paper);
+  padding-block: clamp(3.5rem,7vw,7.5rem);
+}
+[data-theme="dark"] .table-reviews {
+  --review-paper: #261f1a;
+  --review-card: #302821;
+  --review-ink: #faeedb;
+  --review-line: #5b4c40;
+  --review-accent: #f0bb8b;
+}
+.table-reviews header { margin: 0 auto 2rem; padding-inline: 6vw; max-width: 96rem; }
+.table-reviews h2 { margin: 0; font: 400 clamp(3rem,6vw,6.5rem)/1 Georgia,serif; letter-spacing: -.06em; }
+.table-reviews h2 em { color: var(--review-accent); }
+.review-window { overflow-x: auto; }
+.table-reviews.is-moving .review-window {
+  overflow: hidden;
+  --edge: clamp(20px,8vw,130px);
+  -webkit-mask-image: linear-gradient(90deg,transparent,#000 var(--edge),#000 calc(100% - var(--edge)),transparent);
+  mask-image: linear-gradient(90deg,transparent,#000 var(--edge),#000 calc(100% - var(--edge)),transparent);
+}
+.review-track, .review-set { display: flex; width: max-content; }
+.review-set { gap: 1rem; padding-inline-end: 1rem; }
+.review-set figure {
+  width: min(80vw,23rem); margin: 0; padding: clamp(1.3rem,2.4vw,2.2rem);
+  display: flex; flex-direction: column; justify-content: space-between; gap: 2rem;
+  background: var(--review-card); border: 1px solid var(--review-line); border-radius: 1.15rem;
+}
+.review-set blockquote { margin: 0; font: 400 clamp(1.03rem,1.35vw,1.25rem)/1.55 Georgia,serif; }
+.review-set figcaption { display: flex; align-items: center; gap: .75rem; font-size: .88rem; }
+.review-set figcaption::before { content: "“"; display: grid; place-items: center; padding-top: .25em; box-sizing: border-box; width: 2.5rem; height: 2.5rem; border-radius: 50%; color: var(--review-card); background: var(--review-accent); font: 2.6rem/1 Georgia,serif; }
+.table-reviews.is-moving .review-window { touch-action: pan-y pinch-zoom; }
+
+/* Homepage ordering questions */
+.order-faq {
+  --faq-paper: #efe9db;
+  --faq-ink: #322e25;
+  --faq-accent: #805039;
+  --faq-rule: #c7bcaa;
+  color: var(--faq-ink);
+  background: var(--faq-paper);
+  padding: clamp(3.75rem, 7.5vw, 8rem) 6vw;
+}
+[data-theme="dark"] .order-faq {
+  --faq-paper: #222520;
+  --faq-ink: #f6ecda;
+  --faq-accent: #efbd96;
+  --faq-rule: #595b4f;
+}
+.faq-spread {
+  max-width: 84rem;
+  margin: auto;
+  display: grid;
+  grid-template-columns: minmax(0,.85fr) minmax(0,1.3fr);
+  gap: clamp(2rem,6vw,7rem);
+  align-items: start;
+}
+.order-faq h2 { margin: 0; font: 400 clamp(3.2rem,6.2vw,6.7rem)/1 Georgia,serif; letter-spacing: -.06em; }
+.order-faq h2 em { display: block; color: var(--faq-accent); }
+.faq-questions { border-top: 1px solid var(--faq-rule); }
+.faq-item { border-bottom: 1px solid var(--faq-rule); }
+.faq-item h3,.faq-item p { margin: 0; }
+.faq-question {
+  display: flex; width: 100%; align-items: center; justify-content: space-between;
+  gap: 1rem; padding: 1.3rem 0; background: transparent; border: 0;
+  color: inherit; text-align: start; font: 500 clamp(1.05rem,1.45vw,1.4rem)/1.35 system-ui,sans-serif;
+}
+.faq-question:hover,.faq-question[aria-expanded="true"] { color: var(--faq-accent); }
+.faq-question:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+.faq-mark {
+  flex: 0 0 2rem; height: 2rem; border-radius: 50%; border: 1px solid var(--faq-rule);
+  display: grid; place-items: center; transition: background .25s,color .25s;
+}
+.faq-mark::before,.faq-mark::after { content: ""; grid-area: 1/1; width: .75rem; height: 1.5px; background: currentColor; }
+.faq-mark::after { transform: rotate(90deg); transition: transform .45s cubic-bezier(.2,.85,.35,1.35); }
+.faq-question[aria-expanded="true"] .faq-mark { background: var(--faq-accent); color: var(--faq-paper); }
+.faq-question[aria-expanded="true"] .faq-mark::after { transform: rotate(0); }
+.faq-answer { display: grid; grid-template-rows: 0fr; opacity: 0; transition: grid-template-rows .4s ease, opacity .3s ease; }
+.faq-answer:not([inert]) { grid-template-rows: 1fr; opacity: 1; }
+.faq-answer > div { min-height: 0; overflow: hidden; }
+.faq-answer p { max-width: 54ch; padding: 0 2.7rem 1.4rem 0; line-height: 1.65; }
+@media (max-width: 760px) {
+  .faq-spread { grid-template-columns: minmax(0,1fr); max-width: 38rem; }
+  .order-faq h2 em { display: inline; }
+  .faq-answer p { padding-right: 1rem; }
+}
