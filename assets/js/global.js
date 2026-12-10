@@ -284,3 +284,20 @@ void main(){vec3 N=normalize(n);if(N.z<0.)N=-N;
 // Footer copyright year.
 document.querySelectorAll('[data-kitchen-year]').forEach(label => { label.textContent = new Date().getFullYear(); });
 
+// Initialize Lenis with custom scroll settings
+const lenis = new Lenis({
+  lerp: 0.06, // Lower = smoother and slower
+  duration: 1.5, // Scroll animation duration (seconds)
+  easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+  smoothWheel: true,
+  wheelMultiplier: 0.8, // Scroll wheel speed
+  touchMultiplier: 1,
+});
+
+// Animation loop
+function raf(time) {
+  lenis.raf(time);
+  requestAnimationFrame(raf);
+}
+
+requestAnimationFrame(raf);
