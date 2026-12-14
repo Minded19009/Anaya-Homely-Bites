@@ -316,3 +316,21 @@ if (typeof Lenis === 'function') {
 
   requestAnimationFrame(raf);
 }
+
+
+// Switching answers updates both panels together, even during a transition.
+(() => {
+  const questions = document.querySelector('.faq-questions');
+  if (!questions) return;
+  const buttons = questions.querySelectorAll('.faq-question');
+  questions.addEventListener('click', event => {
+    const selected = event.target.closest('.faq-question');
+    if (!selected) return;
+    const expand = selected.getAttribute('aria-expanded') === 'false';
+    buttons.forEach(button => {
+      const open = button === selected && expand;
+      button.setAttribute('aria-expanded', String(open));
+      document.getElementById(button.getAttribute('aria-controls')).inert = !open;
+    });
+  });
+})();

@@ -99,18 +99,3 @@ if (!heroFilm.paused && heroFilm.readyState >= 2) heroFilm.classList.add('is-rea
   [viewport, original, dishGroup].forEach(element => observer.observe(element));
 })();
 
-// Switching answers updates both panels together, even during a transition.
-(() => {
-  const questions = document.querySelector('.faq-questions');
-  const buttons = questions.querySelectorAll('.faq-question');
-  questions.addEventListener('click', event => {
-    const selected = event.target.closest('.faq-question');
-    if (!selected) return;
-    const expand = selected.getAttribute('aria-expanded') === 'false';
-    buttons.forEach(button => {
-      const open = button === selected && expand;
-      button.setAttribute('aria-expanded', String(open));
-      document.getElementById(button.getAttribute('aria-controls')).inert = !open;
-    });
-  });
-})();
