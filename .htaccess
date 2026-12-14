@@ -1,6 +1,11 @@
 DirectoryIndex index.html
 Options -MultiViews
 RewriteEngine On
+
+# Send HTTP requests to the HTTPS site before handling page routes.
+RewriteCond %{HTTPS} !=on
+RewriteRule ^ https://anayahomelybites.pk%{REQUEST_URI} [R=301,L,NE]
+
 ErrorDocument 404 /404.html
 
 # Direct visits to the error page also return 404.
