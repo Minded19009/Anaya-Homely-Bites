@@ -1,6 +1,3 @@
-#destination{border:0;background:#faf3e5;color:#33271e;padding:46px 34px 33px;width:min(90vw,440px);border-radius:14px}#destination::backdrop{background:#170f0bc9}#destination h1{font:36px Georgia;margin:10px 0}#destination p{line-height:1.6}#destination a{color:#7a412a}.dest-close{cursor:pointer;position:absolute;top:6px;right:6px;width:36px;height:36px;color:inherit;font-size:23px}
-#destination { background:var(--panel);color:var(--panel-text); }
-[data-theme="dark"] #destination a { color:#f2c591; }
 
 .table-hero {
   --shade: rgba(34, 22, 10, .79);

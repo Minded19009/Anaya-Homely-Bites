@@ -170,6 +170,16 @@ void main(){vec3 N=normalize(n);if(N.z<0.)N=-N;
 })();
 
 /* Shared site navigation */
+// Resolve clean site links when previewing the extracted pages offline.
+if (location.protocol === 'file:') {
+  for (const link of document.querySelectorAll('a[href="about"], a[href="contact"]')) {
+    link.href += '.html';
+  }
+  for (const link of document.querySelectorAll('a[href="/"], a[href^="/#"]')) {
+    link.href = 'index.html' + link.hash;
+  }
+}
+
 (() => {
   const wrap = document.querySelector('.menu-wrap');
   if (!wrap) return;
@@ -248,13 +258,16 @@ void main(){vec3 N=normalize(n);if(N.z<0.)N=-N;
     }
     menu.close(); document.documentElement.classList.remove('nav-open');
     opener.setAttribute('aria-expanded','false'); closing=false;
-    if (link) location.hash = link;
+    if (link) location.assign(link);
   }
   menu.querySelector('.close-mobile').addEventListener('click',()=>closeMenu());
   menu.addEventListener('cancel',event=>{event.preventDefault();closeMenu();});
   groups.addEventListener('click',event=>{
     const link=event.target.closest('a');
-    if (link) {event.preventDefault();closeMenu(link.hash);}
+    if (link && !event.ctrlKey && !event.metaKey && !event.shiftKey) {
+      event.preventDefault();
+      closeMenu(link.href);
+    }
   });
   small.addEventListener('change',()=>{showMega(false);if(!small.matches)closeMenu();});
 })();
@@ -285,19 +298,21 @@ void main(){vec3 N=normalize(n);if(N.z<0.)N=-N;
 document.querySelectorAll('[data-kitchen-year]').forEach(label => { label.textContent = new Date().getFullYear(); });
 
 // Initialize Lenis with custom scroll settings
-const lenis = new Lenis({
-  lerp: 0.06, // Lower = smoother and slower
-  duration: 1.5, // Scroll animation duration (seconds)
-  easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-  smoothWheel: true,
-  wheelMultiplier: 0.8, // Scroll wheel speed
-  touchMultiplier: 1,
-});
+if (typeof Lenis === 'function') {
+  const lenis = new Lenis({
+    lerp: 0.06, // Lower = smoother and slower
+    duration: 1.5, // Scroll animation duration (seconds)
+    easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+    smoothWheel: true,
+    wheelMultiplier: 0.8, // Scroll wheel speed
+    touchMultiplier: 1,
+  });
 
-// Animation loop
-function raf(time) {
-  lenis.raf(time);
+  // Animation loop
+  function raf(time) {
+    lenis.raf(time);
+    requestAnimationFrame(raf);
+  }
+
   requestAnimationFrame(raf);
 }
-
-requestAnimationFrame(raf);
