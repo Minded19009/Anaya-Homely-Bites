@@ -29,8 +29,9 @@
 <link rel="icon" type="image/svg+xml" href="assets/content/favicon/favicon.svg">
 <link rel="apple-touch-icon" sizes="180x180" href="assets/content/favicon/apple-touch-icon.png">
 <link rel="manifest" href="assets/content/favicon/site.webmanifest">
-<link rel="stylesheet" href="https://unpkg.com/lenis@1.3.30/dist/lenis.css">
-<script defer src="https://unpkg.com/lenis@1.3.30/dist/lenis.min.js"></script>
+<link rel="preconnect" href="https://unpkg.com" crossorigin>
+<link rel="stylesheet" href="https://unpkg.com/lenis@1.3.30/dist/lenis.css" integrity="sha384-gvLq/iOMNnPchdosgVym5huSVkKipHCQaqSw2Eg0V52Mzmlf169ZOsXcNc2cNu8x" crossorigin="anonymous">
+<script defer src="https://unpkg.com/lenis@1.3.30/dist/lenis.min.js" integrity="sha384-z+kih++H4MusvnV4RVSUxpzFn/GVoeNl+dnM4RUkmy8lIBvvB4E1q9sINYhS9Bcj" crossorigin="anonymous"></script>
 <script>
 try {
   const saved = localStorage.getItem('anaya-theme');
@@ -91,25 +92,25 @@ setTimeout(() => { if (!document.body.hasAttribute('data-intro-managed')) docume
       </div>
       <div class="catalog-list">
         <article id="dish-1" class="food" data-group="1" data-id="1" data-price="2500" data-unit="KG">
-          <div class="food-image"><img loading="lazy" src="assets/content/menu/01.webp" alt="BBQ Smoke Chicken Kaleji" width="402" height="402"></div>
+          <div class="food-image"><img loading="lazy" src="assets/content/menu/01.webp" alt="BBQ Smoke Chicken Kaleji" width="402" height="402" decoding="async"></div>
           <h3>BBQ Smoke Chicken Kaleji</h3>
           <p>Smoky, tender chicken liver with bold BBQ spices</p>
           <div class="food-actions">
             <div class="food-price"><strong>Rs. 2,500</strong><small>per KG</small></div>
-            <button type="button" aria-label="Add BBQ Smoke Chicken Kaleji to cart">Add to Cart</button>
+            <button type="button" aria-label="Add to Cart: BBQ Smoke Chicken Kaleji">Add to Cart</button>
           </div>
         </article>
         <article id="dish-2" class="food" data-group="1" data-id="2" data-price="2500" data-unit="KG">
-          <div class="food-image"><img loading="lazy" src="assets/content/menu/02.webp" alt="BBQ Smoked Tandoori Chicken" width="402" height="402"></div>
+          <div class="food-image"><img loading="lazy" src="assets/content/menu/02.webp" alt="BBQ Smoked Tandoori Chicken" width="402" height="402" decoding="async"></div>
           <h3>BBQ Smoked Tandoori Chicken</h3>
           <p>Juicy chicken marinated &amp; roasted to perfection</p>
           <div class="food-actions">
             <div class="food-price"><strong>Rs. 2,500</strong><small>per KG</small></div>
-            <button type="button" aria-label="Add BBQ Smoked Tandoori Chicken to cart">Add to Cart</button>
+            <button type="button" aria-label="Add to Cart: BBQ Smoked Tandoori Chicken">Add to Cart</button>
           </div>
         </article>
         <article id="dish-3" class="food" data-group="1" data-id="3" data-price="2500" data-unit="KG">
-          <div class="food-image"><img loading="lazy" src="assets/content/menu/03.webp" alt="Chicken / Beef Tikka Biryani" width="402" height="402"></div>
+          <div class="food-image"><img loading="lazy" src="assets/content/menu/03.webp" alt="Chicken / Beef Tikka Biryani" width="402" height="402" decoding="async"></div>
           <h3>Chicken / Beef Tikka Biryani</h3>
           <p>Fragrant basmati layered with spicy tikka pieces</p>
           <select aria-label="Options for Chicken / Beef Tikka Biryani">
@@ -118,56 +119,56 @@ setTimeout(() => { if (!document.body.hasAttribute('data-intro-managed')) docume
           </select><noscript><p>Chicken: Rs. 2,500 / KG · Beef: Rs. 3,200 / KG</p></noscript>
           <div class="food-actions">
             <div class="food-price"><strong>Rs. 2,500</strong><small>per KG</small></div>
-            <button type="button" aria-label="Add Chicken / Beef Tikka Biryani to cart">Add to Cart</button>
+            <button type="button" aria-label="Add to Cart: Chicken / Beef Tikka Biryani">Add to Cart</button>
           </div>
         </article>
         <article id="dish-4" class="food" data-group="1" data-id="4" data-price="2500" data-unit="KG">
-          <div class="food-image"><img loading="lazy" src="assets/content/menu/04.webp" alt="Premium Chicken Mandi" width="402" height="402"></div>
+          <div class="food-image"><img loading="lazy" src="assets/content/menu/04.webp" alt="Premium Chicken Mandi" width="402" height="402" decoding="async"></div>
           <h3>Premium Chicken Mandi</h3>
           <p>High-quality basmati rice with tender chicken</p>
           <div class="food-actions">
             <div class="food-price"><strong>Rs. 2,500</strong><small>per KG</small></div>
-            <button type="button" aria-label="Add Premium Chicken Mandi to cart">Add to Cart</button>
+            <button type="button" aria-label="Add to Cart: Premium Chicken Mandi">Add to Cart</button>
           </div>
         </article>
         <article id="dish-5" class="food" data-group="1" data-id="5" data-price="3000" data-unit="KG">
-          <div class="food-image"><img loading="lazy" src="assets/content/menu/05.webp" alt="Cheese Handi" width="402" height="402"></div>
+          <div class="food-image"><img loading="lazy" src="assets/content/menu/05.webp" alt="Cheese Handi" width="402" height="402" decoding="async"></div>
           <h3>Cheese Handi</h3>
           <p>Rich, creamy cheese curry prepared on order</p>
           <div class="food-actions">
             <div class="food-price"><strong>Rs. 3,000</strong><small>per KG</small></div>
-            <button type="button" aria-label="Add Cheese Handi to cart">Add to Cart</button>
+            <button type="button" aria-label="Add to Cart: Cheese Handi">Add to Cart</button>
           </div>
         </article>
         <article id="dish-6" class="food" data-group="2" data-id="6" data-price="1800" data-unit="KG">
-          <div class="food-image"><img loading="lazy" src="assets/content/menu/06.webp" alt="Daal Chawal Platter" width="402" height="402"></div>
+          <div class="food-image"><img loading="lazy" src="assets/content/menu/06.webp" alt="Daal Chawal Platter" width="402" height="402" decoding="async"></div>
           <h3>Daal Chawal Platter</h3>
           <p>Classic daal with rice, salad, snack &amp; fried chillies</p>
           <div class="food-actions">
             <div class="food-price"><strong>Rs. 1,800</strong><small>per KG</small></div>
-            <button type="button" aria-label="Add Daal Chawal Platter to cart">Add to Cart</button>
+            <button type="button" aria-label="Add to Cart: Daal Chawal Platter">Add to Cart</button>
           </div>
         </article>
         <article id="dish-7" class="food" data-group="2" data-id="7" data-price="2500" data-unit="KG">
-          <div class="food-image"><img loading="lazy" src="assets/content/menu/07.webp" alt="White Chicken Pulao" width="402" height="402"></div>
+          <div class="food-image"><img loading="lazy" src="assets/content/menu/07.webp" alt="White Chicken Pulao" width="402" height="402" decoding="async"></div>
           <h3>White Chicken Pulao</h3>
           <p>Fragrant white pulao served with raita &amp; salad</p>
           <div class="food-actions">
             <div class="food-price"><strong>Rs. 2,500</strong><small>per KG</small></div>
-            <button type="button" aria-label="Add White Chicken Pulao to cart">Add to Cart</button>
+            <button type="button" aria-label="Add to Cart: White Chicken Pulao">Add to Cart</button>
           </div>
         </article>
         <article id="dish-8" class="food" data-group="2" data-id="8" data-price="3200" data-unit="KG">
-          <div class="food-image"><img loading="lazy" src="assets/content/menu/08.webp" alt="Beef Yakhni Pulao" width="402" height="402"></div>
+          <div class="food-image"><img loading="lazy" src="assets/content/menu/08.webp" alt="Beef Yakhni Pulao" width="402" height="402" decoding="async"></div>
           <h3>Beef Yakhni Pulao</h3>
           <p>Aromatic beef pulao cooked in rich yakhni broth</p>
           <div class="food-actions">
             <div class="food-price"><strong>Rs. 3,200</strong><small>per KG</small></div>
-            <button type="button" aria-label="Add Beef Yakhni Pulao to cart">Add to Cart</button>
+            <button type="button" aria-label="Add to Cart: Beef Yakhni Pulao">Add to Cart</button>
           </div>
         </article>
         <article id="dish-9" class="food" data-group="2" data-id="9" data-price="2200" data-unit="KG" hidden>
-          <div class="food-image"><img loading="lazy" src="assets/content/menu/09.webp" alt="Chicken / Beef Kofta Curry" width="402" height="402"></div>
+          <div class="food-image"><img loading="lazy" src="assets/content/menu/09.webp" alt="Chicken / Beef Kofta Curry" width="402" height="402" decoding="async"></div>
           <h3>Chicken / Beef Kofta Curry</h3>
           <p>Tender meatballs in a rich, spicy curry</p>
           <select aria-label="Options for Chicken / Beef Kofta Curry">
@@ -176,11 +177,11 @@ setTimeout(() => { if (!document.body.hasAttribute('data-intro-managed')) docume
           </select><noscript><p>Chicken: Rs. 2,200 / KG · Beef: Rs. 2,700 / KG</p></noscript>
           <div class="food-actions">
             <div class="food-price"><strong>Rs. 2,200</strong><small>per KG</small></div>
-            <button type="button" aria-label="Add Chicken / Beef Kofta Curry to cart">Add to Cart</button>
+            <button type="button" aria-label="Add to Cart: Chicken / Beef Kofta Curry">Add to Cart</button>
           </div>
         </article>
         <article id="dish-10" class="food" data-group="2" data-id="10" data-price="1000" data-unit="dozen" hidden>
-          <div class="food-image"><img loading="lazy" src="assets/content/menu/10.webp" alt="Shami Kebab (Chicken / Beef)" width="402" height="402"></div>
+          <div class="food-image"><img loading="lazy" src="assets/content/menu/10.webp" alt="Shami Kebab (Chicken / Beef)" width="402" height="402" decoding="async"></div>
           <h3>Shami Kebab (Chicken / Beef)</h3>
           <p>Crispy shami kebabs served with salad &amp; raita</p>
           <select aria-label="Options for Shami Kebab (Chicken / Beef)">
@@ -189,11 +190,11 @@ setTimeout(() => { if (!document.body.hasAttribute('data-intro-managed')) docume
           </select><noscript><p>Chicken: Rs. 1,000 / dozen · Beef: Rs. 1,200 / dozen</p></noscript>
           <div class="food-actions">
             <div class="food-price"><strong>Rs. 1,000</strong><small>per dozen</small></div>
-            <button type="button" aria-label="Add Shami Kebab (Chicken / Beef) to cart">Add to Cart</button>
+            <button type="button" aria-label="Add to Cart: Shami Kebab (Chicken / Beef)">Add to Cart</button>
           </div>
         </article>
         <article id="dish-11" class="food" data-group="2" data-id="11" data-price="1500" data-unit="dozen" hidden>
-          <div class="food-image"><img loading="lazy" src="assets/content/menu/11.webp" alt="Seekh Kebab (Chicken / Beef)" width="402" height="402"></div>
+          <div class="food-image"><img loading="lazy" src="assets/content/menu/11.webp" alt="Seekh Kebab (Chicken / Beef)" width="402" height="402" decoding="async"></div>
           <h3>Seekh Kebab (Chicken / Beef)</h3>
           <p>Juicy seekh kebabs served with salad &amp; raita</p>
           <select aria-label="Options for Seekh Kebab (Chicken / Beef)">
@@ -202,11 +203,11 @@ setTimeout(() => { if (!document.body.hasAttribute('data-intro-managed')) docume
           </select><noscript><p>Chicken: Rs. 1,500 / dozen · Beef: Rs. 2,000 / dozen</p></noscript>
           <div class="food-actions">
             <div class="food-price"><strong>Rs. 1,500</strong><small>per dozen</small></div>
-            <button type="button" aria-label="Add Seekh Kebab (Chicken / Beef) to cart">Add to Cart</button>
+            <button type="button" aria-label="Add to Cart: Seekh Kebab (Chicken / Beef)">Add to Cart</button>
           </div>
         </article>
         <article id="dish-12" class="food" data-group="2" data-id="12" data-price="2200" data-unit="KG" hidden>
-          <div class="food-image"><img loading="lazy" src="assets/content/menu/12.webp" alt="BBQ Smoked Keema (Chicken / Beef)" width="402" height="402"></div>
+          <div class="food-image"><img loading="lazy" src="assets/content/menu/12.webp" alt="BBQ Smoked Keema (Chicken / Beef)" width="402" height="402" decoding="async"></div>
           <h3>BBQ Smoked Keema (Chicken / Beef)</h3>
           <p>Smoky minced meat with bold BBQ flavors</p>
           <select aria-label="Options for BBQ Smoked Keema (Chicken / Beef)">
@@ -215,11 +216,11 @@ setTimeout(() => { if (!document.body.hasAttribute('data-intro-managed')) docume
           </select><noscript><p>Chicken: Rs. 2,200 / KG · Beef: Rs. 3,000 / KG</p></noscript>
           <div class="food-actions">
             <div class="food-price"><strong>Rs. 2,200</strong><small>per KG</small></div>
-            <button type="button" aria-label="Add BBQ Smoked Keema (Chicken / Beef) to cart">Add to Cart</button>
+            <button type="button" aria-label="Add to Cart: BBQ Smoked Keema (Chicken / Beef)">Add to Cart</button>
           </div>
         </article>
         <article id="dish-13" class="food" data-group="2" data-id="13" data-price="2000" data-unit="KG" hidden>
-          <div class="food-image"><img loading="lazy" src="assets/content/menu/13.webp" alt="Special Nihari (Chicken / Beef)" width="402" height="402"></div>
+          <div class="food-image"><img loading="lazy" src="assets/content/menu/13.webp" alt="Special Nihari (Chicken / Beef)" width="402" height="402" decoding="async"></div>
           <h3>Special Nihari (Chicken / Beef)</h3>
           <p>Slow-cooked tender meat in a rich gravy</p>
           <select aria-label="Options for Special Nihari (Chicken / Beef)">
@@ -228,20 +229,20 @@ setTimeout(() => { if (!document.body.hasAttribute('data-intro-managed')) docume
           </select><noscript><p>Chicken: Rs. 2,000 / KG · Beef: Rs. 3,000 / KG</p></noscript>
           <div class="food-actions">
             <div class="food-price"><strong>Rs. 2,000</strong><small>per KG</small></div>
-            <button type="button" aria-label="Add Special Nihari (Chicken / Beef) to cart">Add to Cart</button>
+            <button type="button" aria-label="Add to Cart: Special Nihari (Chicken / Beef)">Add to Cart</button>
           </div>
         </article>
         <article id="dish-14" class="food" data-group="2" data-id="14" data-price="2500" data-unit="paya" hidden>
-          <div class="food-image"><img loading="lazy" src="assets/content/menu/14.webp" alt="Special Shahi Paaye" width="402" height="402"></div>
+          <div class="food-image"><img loading="lazy" src="assets/content/menu/14.webp" alt="Special Shahi Paaye" width="402" height="402" decoding="async"></div>
           <h3>Special Shahi Paaye</h3>
           <p>Royal slow-cooked trotters in aromatic spices</p>
           <div class="food-actions">
             <div class="food-price"><strong>Rs. 2,500</strong><small>per paya</small></div>
-            <button type="button" aria-label="Add Special Shahi Paaye to cart">Add to Cart</button>
+            <button type="button" aria-label="Add to Cart: Special Shahi Paaye">Add to Cart</button>
           </div>
         </article>
         <article id="dish-15" class="food" data-group="2" data-id="15" data-price="2000" data-unit="KG" hidden>
-          <div class="food-image"><img loading="lazy" src="assets/content/menu/15.webp" alt="Traditional Qorma (Chicken / Beef)" width="402" height="402"></div>
+          <div class="food-image"><img loading="lazy" src="assets/content/menu/15.webp" alt="Traditional Qorma (Chicken / Beef)" width="402" height="402" decoding="async"></div>
           <h3>Traditional Qorma (Chicken / Beef)</h3>
           <p>Classic rich and creamy meat curry</p>
           <select aria-label="Options for Traditional Qorma (Chicken / Beef)">
@@ -250,11 +251,11 @@ setTimeout(() => { if (!document.body.hasAttribute('data-intro-managed')) docume
           </select><noscript><p>Chicken: Rs. 2,000 / KG · Beef: Rs. 2,500 / KG</p></noscript>
           <div class="food-actions">
             <div class="food-price"><strong>Rs. 2,000</strong><small>per KG</small></div>
-            <button type="button" aria-label="Add Traditional Qorma (Chicken / Beef) to cart">Add to Cart</button>
+            <button type="button" aria-label="Add to Cart: Traditional Qorma (Chicken / Beef)">Add to Cart</button>
           </div>
         </article>
         <article id="dish-16" class="food" data-group="2" data-id="16" data-price="2000" data-unit="KG" hidden>
-          <div class="food-image"><img loading="lazy" src="assets/content/menu/16.webp" alt="Special Achar Gosht (Chicken / Beef)" width="402" height="402"></div>
+          <div class="food-image"><img loading="lazy" src="assets/content/menu/16.webp" alt="Special Achar Gosht (Chicken / Beef)" width="402" height="402" decoding="async"></div>
           <h3>Special Achar Gosht (Chicken / Beef)</h3>
           <p>Meat cooked with tangy pickling spices</p>
           <select aria-label="Options for Special Achar Gosht (Chicken / Beef)">
@@ -263,11 +264,11 @@ setTimeout(() => { if (!document.body.hasAttribute('data-intro-managed')) docume
           </select><noscript><p>Chicken: Rs. 2,000 / KG · Beef: Rs. 2,500 / KG</p></noscript>
           <div class="food-actions">
             <div class="food-price"><strong>Rs. 2,000</strong><small>per KG</small></div>
-            <button type="button" aria-label="Add Special Achar Gosht (Chicken / Beef) to cart">Add to Cart</button>
+            <button type="button" aria-label="Add to Cart: Special Achar Gosht (Chicken / Beef)">Add to Cart</button>
           </div>
         </article>
         <article id="dish-17" class="food" data-group="2" data-id="17" data-price="2500" data-unit="KG" hidden>
-          <div class="food-image"><img loading="lazy" src="assets/content/menu/17.webp" alt="Creamy White Karahi (Chicken / Beef)" width="402" height="402"></div>
+          <div class="food-image"><img loading="lazy" src="assets/content/menu/17.webp" alt="Creamy White Karahi (Chicken / Beef)" width="402" height="402" decoding="async"></div>
           <h3>Creamy White Karahi (Chicken / Beef)</h3>
           <p>Smooth, creamy white karahi with tender meat</p>
           <select aria-label="Options for Creamy White Karahi (Chicken / Beef)">
@@ -276,11 +277,11 @@ setTimeout(() => { if (!document.body.hasAttribute('data-intro-managed')) docume
           </select><noscript><p>Chicken: Rs. 2,500 / KG · Beef: Rs. 3,000 / KG</p></noscript>
           <div class="food-actions">
             <div class="food-price"><strong>Rs. 2,500</strong><small>per KG</small></div>
-            <button type="button" aria-label="Add Creamy White Karahi (Chicken / Beef) to cart">Add to Cart</button>
+            <button type="button" aria-label="Add to Cart: Creamy White Karahi (Chicken / Beef)">Add to Cart</button>
           </div>
         </article>
         <article id="dish-18" class="food" data-group="2" data-id="18" data-price="2500" data-unit="KG" hidden>
-          <div class="food-image"><img loading="lazy" src="assets/content/menu/18.webp" alt="BBQ Smoked Karahi (Chicken / Beef)" width="402" height="402"></div>
+          <div class="food-image"><img loading="lazy" src="assets/content/menu/18.webp" alt="BBQ Smoked Karahi (Chicken / Beef)" width="402" height="402" decoding="async"></div>
           <h3>BBQ Smoked Karahi (Chicken / Beef)</h3>
           <p>Smoky karahi with bold BBQ flavors</p>
           <select aria-label="Options for BBQ Smoked Karahi (Chicken / Beef)">
@@ -289,164 +290,164 @@ setTimeout(() => { if (!document.body.hasAttribute('data-intro-managed')) docume
           </select><noscript><p>Chicken: Rs. 2,500 / KG · Beef: Rs. 3,000 / KG</p></noscript>
           <div class="food-actions">
             <div class="food-price"><strong>Rs. 2,500</strong><small>per KG</small></div>
-            <button type="button" aria-label="Add BBQ Smoked Karahi (Chicken / Beef) to cart">Add to Cart</button>
+            <button type="button" aria-label="Add to Cart: BBQ Smoked Karahi (Chicken / Beef)">Add to Cart</button>
           </div>
         </article>
         <article id="dish-19" class="food" data-group="2" data-id="19" data-price="2000" data-unit="KG" hidden>
-          <div class="food-image"><img loading="lazy" src="assets/content/menu/19.webp" alt="Chicken Jalfrezi" width="402" height="402"></div>
+          <div class="food-image"><img loading="lazy" src="assets/content/menu/19.webp" alt="Chicken Jalfrezi" width="402" height="402" decoding="async"></div>
           <h3>Chicken Jalfrezi</h3>
           <p>Spicy chicken stir-fry with bell peppers &amp; onions</p>
           <div class="food-actions">
             <div class="food-price"><strong>Rs. 2,000</strong><small>per KG</small></div>
-            <button type="button" aria-label="Add Chicken Jalfrezi to cart">Add to Cart</button>
+            <button type="button" aria-label="Add to Cart: Chicken Jalfrezi">Add to Cart</button>
           </div>
         </article>
         <article id="dish-20" class="food" data-group="2" data-id="20" data-price="1700" data-unit="portion" hidden>
-          <div class="food-image"><img loading="lazy" src="assets/content/menu/20.webp" alt="Lahori Ande Cholay" width="402" height="402"></div>
+          <div class="food-image"><img loading="lazy" src="assets/content/menu/20.webp" alt="Lahori Ande Cholay" width="402" height="402" decoding="async"></div>
           <h3>Lahori Ande Cholay</h3>
           <p>Classic Lahori-style chickpeas with eggs. Each portion includes 500 grams of cholay and 12 eggs.</p>
           <div class="food-actions">
             <div class="food-price"><strong>Rs. 1,700</strong><small>per 500 g + 12 eggs</small></div>
-            <button type="button" aria-label="Add Lahori Ande Cholay to cart">Add to Cart</button>
+            <button type="button" aria-label="Add to Cart: Lahori Ande Cholay">Add to Cart</button>
           </div>
         </article>
         <article id="dish-21" class="food" data-group="2" data-id="21" data-price="1400" data-unit="KG" hidden>
-          <div class="food-image"><img loading="lazy" src="assets/content/menu/21.webp" alt="Special Daal Mash Fry" width="402" height="402"></div>
+          <div class="food-image"><img loading="lazy" src="assets/content/menu/21.webp" alt="Special Daal Mash Fry" width="402" height="402" decoding="async"></div>
           <h3>Special Daal Mash Fry</h3>
           <p>Fried daal mash with aromatic spices</p>
           <div class="food-actions">
             <div class="food-price"><strong>Rs. 1,400</strong><small>per KG</small></div>
-            <button type="button" aria-label="Add Special Daal Mash Fry to cart">Add to Cart</button>
+            <button type="button" aria-label="Add to Cart: Special Daal Mash Fry">Add to Cart</button>
           </div>
         </article>
         <article id="dish-22" class="food" data-group="3" data-id="22" data-price="1800" data-unit="KG" hidden>
-          <div class="food-image"><img loading="lazy" src="assets/content/menu/22.webp" alt="Special Chicken Corn Soup" width="402" height="402"></div>
+          <div class="food-image"><img loading="lazy" src="assets/content/menu/22.webp" alt="Special Chicken Corn Soup" width="402" height="402" decoding="async"></div>
           <h3>Special Chicken Corn Soup</h3>
           <p>Hearty chicken corn soup served with crispy crackers</p>
           <div class="food-actions">
             <div class="food-price"><strong>Rs. 1,800</strong><small>per KG</small></div>
-            <button type="button" aria-label="Add Special Chicken Corn Soup to cart">Add to Cart</button>
+            <button type="button" aria-label="Add to Cart: Special Chicken Corn Soup">Add to Cart</button>
           </div>
         </article>
         <article id="dish-23" class="food" data-group="3" data-id="23" data-price="2200" data-unit="KG" hidden>
-          <div class="food-image"><img loading="lazy" src="assets/content/menu/23.webp" alt="Chicken Fried Rice" width="402" height="402"></div>
+          <div class="food-image"><img loading="lazy" src="assets/content/menu/23.webp" alt="Chicken Fried Rice" width="402" height="402" decoding="async"></div>
           <h3>Chicken Fried Rice</h3>
           <p>Wok-tossed rice with tender chicken &amp; veggies</p>
           <div class="food-actions">
             <div class="food-price"><strong>Rs. 2,200</strong><small>per KG</small></div>
-            <button type="button" aria-label="Add Chicken Fried Rice to cart">Add to Cart</button>
+            <button type="button" aria-label="Add to Cart: Chicken Fried Rice">Add to Cart</button>
           </div>
         </article>
         <article id="dish-24" class="food" data-group="3" data-id="24" data-price="2000" data-unit="KG" hidden>
-          <div class="food-image"><img loading="lazy" src="assets/content/menu/24.webp" alt="Egg Fried Rice" width="402" height="402"></div>
+          <div class="food-image"><img loading="lazy" src="assets/content/menu/24.webp" alt="Egg Fried Rice" width="402" height="402" decoding="async"></div>
           <h3>Egg Fried Rice</h3>
           <p>Classic egg fried rice with fresh vegetables</p>
           <div class="food-actions">
             <div class="food-price"><strong>Rs. 2,000</strong><small>per KG</small></div>
-            <button type="button" aria-label="Add Egg Fried Rice to cart">Add to Cart</button>
+            <button type="button" aria-label="Add to Cart: Egg Fried Rice">Add to Cart</button>
           </div>
         </article>
         <article id="dish-25" class="food" data-group="3" data-id="25" data-price="2200" data-unit="KG" hidden>
-          <div class="food-image"><img loading="lazy" src="assets/content/menu/25.webp" alt="Chinese Fried Rice" width="402" height="402"></div>
+          <div class="food-image"><img loading="lazy" src="assets/content/menu/25.webp" alt="Chinese Fried Rice" width="402" height="402" decoding="async"></div>
           <h3>Chinese Fried Rice</h3>
           <p>Wok-tossed Chinese rice with optional hot sauce</p>
           <div class="food-actions">
             <div class="food-price"><strong>Rs. 2,200</strong><small>per KG</small></div>
-            <button type="button" aria-label="Add Chinese Fried Rice to cart">Add to Cart</button>
+            <button type="button" aria-label="Add to Cart: Chinese Fried Rice">Add to Cart</button>
           </div>
         </article>
         <article id="dish-26" class="food" data-group="3" data-id="26" data-price="2500" data-unit="KG" hidden>
-          <div class="food-image"><img loading="lazy" src="assets/content/menu/26.webp" alt="Classic Chicken Chowmein" width="402" height="402"></div>
+          <div class="food-image"><img loading="lazy" src="assets/content/menu/26.webp" alt="Classic Chicken Chowmein" width="402" height="402" decoding="async"></div>
           <h3>Classic Chicken Chowmein</h3>
           <p>Stir-fried noodles with chicken and vegetables</p>
           <div class="food-actions">
             <div class="food-price"><strong>Rs. 2,500</strong><small>per KG</small></div>
-            <button type="button" aria-label="Add Classic Chicken Chowmein to cart">Add to Cart</button>
+            <button type="button" aria-label="Add to Cart: Classic Chicken Chowmein">Add to Cart</button>
           </div>
         </article>
         <article id="dish-27" class="food" data-group="3" data-id="27" data-price="2500" data-unit="KG" hidden>
-          <div class="food-image"><img loading="lazy" src="assets/content/menu/27.webp" alt="Desi Fusion Chicken Tikka Spaghetti" width="402" height="402"></div>
+          <div class="food-image"><img loading="lazy" src="assets/content/menu/27.webp" alt="Desi Fusion Chicken Tikka Spaghetti" width="402" height="402" decoding="async"></div>
           <h3>Desi Fusion Chicken Tikka Spaghetti</h3>
           <p>Spicy desi-fusion tikka pasta with bold flavors</p>
           <div class="food-actions">
             <div class="food-price"><strong>Rs. 2,500</strong><small>per KG</small></div>
-            <button type="button" aria-label="Add Desi Fusion Chicken Tikka Spaghetti to cart">Add to Cart</button>
+            <button type="button" aria-label="Add to Cart: Desi Fusion Chicken Tikka Spaghetti">Add to Cart</button>
           </div>
         </article>
         <article id="dish-28" class="food" data-group="3" data-id="28" data-price="2500" data-unit="KG" hidden>
-          <div class="food-image"><img loading="lazy" src="assets/content/menu/28.webp" alt="Chatpata Chicken Tikka Macaroni" width="402" height="402"></div>
+          <div class="food-image"><img loading="lazy" src="assets/content/menu/28.webp" alt="Chatpata Chicken Tikka Macaroni" width="402" height="402" decoding="async"></div>
           <h3>Chatpata Chicken Tikka Macaroni</h3>
           <p>Tangy, chatpata macaroni with chicken tikka</p>
           <div class="food-actions">
             <div class="food-price"><strong>Rs. 2,500</strong><small>per KG</small></div>
-            <button type="button" aria-label="Add Chatpata Chicken Tikka Macaroni to cart">Add to Cart</button>
+            <button type="button" aria-label="Add to Cart: Chatpata Chicken Tikka Macaroni">Add to Cart</button>
           </div>
         </article>
         <article id="dish-29" class="food" data-group="3" data-id="29" data-price="2000" data-unit="KG" hidden>
-          <div class="food-image"><img loading="lazy" src="assets/content/menu/29.webp" alt="Chicken Shashlik" width="402" height="402"></div>
+          <div class="food-image"><img loading="lazy" src="assets/content/menu/29.webp" alt="Chicken Shashlik" width="402" height="402" decoding="async"></div>
           <h3>Chicken Shashlik</h3>
           <p>Grilled chicken shashlik served with egg fried rice</p>
           <div class="food-actions">
             <div class="food-price"><strong>Rs. 2,000</strong><small>per KG</small></div>
-            <button type="button" aria-label="Add Chicken Shashlik to cart">Add to Cart</button>
+            <button type="button" aria-label="Add to Cart: Chicken Shashlik">Add to Cart</button>
           </div>
         </article>
         <article id="dish-30" class="food" data-group="3" data-id="30" data-price="800" data-unit="dozen" hidden>
-          <div class="food-image"><img loading="lazy" src="assets/content/menu/30.webp" alt="Crispy Vegetable Spring Rolls" width="402" height="402"></div>
+          <div class="food-image"><img loading="lazy" src="assets/content/menu/30.webp" alt="Crispy Vegetable Spring Rolls" width="402" height="402" decoding="async"></div>
           <h3>Crispy Vegetable Spring Rolls</h3>
           <p>Crispy veg spring rolls, perfect as a starter</p>
           <div class="food-actions">
             <div class="food-price"><strong>Rs. 800</strong><small>per dozen</small></div>
-            <button type="button" aria-label="Add Crispy Vegetable Spring Rolls to cart">Add to Cart</button>
+            <button type="button" aria-label="Add to Cart: Crispy Vegetable Spring Rolls">Add to Cart</button>
           </div>
         </article>
         <article id="dish-31" class="food" data-group="4" data-id="31" data-price="250" data-unit="serving" hidden>
-          <div class="food-image"><img loading="lazy" src="assets/content/menu/31.webp" alt="Classic Chicken Burger" width="402" height="402"></div>
+          <div class="food-image"><img loading="lazy" src="assets/content/menu/31.webp" alt="Classic Chicken Burger" width="402" height="402" decoding="async"></div>
           <h3>Classic Chicken Burger</h3>
           <p>Crispy chicken patty with fresh lettuce &amp; mayo</p>
           <div class="food-actions">
             <div class="food-price"><strong>Rs. 250</strong><small>per serving</small></div>
-            <button type="button" aria-label="Add Classic Chicken Burger to cart">Add to Cart</button>
+            <button type="button" aria-label="Add to Cart: Classic Chicken Burger">Add to Cart</button>
           </div>
         </article>
         <article id="dish-32" class="food" data-group="4" data-id="32" data-price="650" data-unit="serving" hidden>
-          <div class="food-image"><img loading="lazy" src="assets/content/menu/32.webp" alt="Chicken Club Sandwich" width="402" height="402"></div>
+          <div class="food-image"><img loading="lazy" src="assets/content/menu/32.webp" alt="Chicken Club Sandwich" width="402" height="402" decoding="async"></div>
           <h3>Chicken Club Sandwich</h3>
           <p>Triple-decker chicken club served with fries</p>
           <div class="food-actions">
             <div class="food-price"><strong>Rs. 650</strong><small>per serving</small></div>
-            <button type="button" aria-label="Add Chicken Club Sandwich to cart">Add to Cart</button>
+            <button type="button" aria-label="Add to Cart: Chicken Club Sandwich">Add to Cart</button>
           </div>
         </article>
         <article id="dish-33" class="food" data-group="4" data-id="33" data-price="190" data-unit="serving" hidden>
-          <div class="food-image"><img loading="lazy" src="assets/content/menu/33.webp" alt="Chicken Chatni Roll" width="402" height="402"></div>
+          <div class="food-image"><img loading="lazy" src="assets/content/menu/33.webp" alt="Chicken Chatni Roll" width="402" height="402" decoding="async"></div>
           <h3>Chicken Chatni Roll</h3>
           <p>Spicy chicken roll with zesty green chutney</p>
           <div class="food-actions">
             <div class="food-price"><strong>Rs. 190</strong><small>per serving</small></div>
-            <button type="button" aria-label="Add Chicken Chatni Roll to cart">Add to Cart</button>
+            <button type="button" aria-label="Add to Cart: Chicken Chatni Roll">Add to Cart</button>
           </div>
         </article>
         <article id="dish-34" class="food" data-group="4" data-id="34" data-price="220" data-unit="serving" hidden>
-          <div class="food-image"><img loading="lazy" src="assets/content/menu/34.webp" alt="Creamy Chicken Mayo Roll" width="402" height="402"></div>
+          <div class="food-image"><img loading="lazy" src="assets/content/menu/34.webp" alt="Creamy Chicken Mayo Roll" width="402" height="402" decoding="async"></div>
           <h3>Creamy Chicken Mayo Roll</h3>
           <p>Creamy chicken mayo roll with fresh veggies</p>
           <div class="food-actions">
             <div class="food-price"><strong>Rs. 220</strong><small>per serving</small></div>
-            <button type="button" aria-label="Add Creamy Chicken Mayo Roll to cart">Add to Cart</button>
+            <button type="button" aria-label="Add to Cart: Creamy Chicken Mayo Roll">Add to Cart</button>
           </div>
         </article>
         <article id="dish-35" class="food" data-group="4" data-id="35" data-price="300" data-unit="serving" hidden>
-          <div class="food-image"><img loading="lazy" src="assets/content/menu/35.webp" alt="Special Chicken Shawarma" width="402" height="402"></div>
+          <div class="food-image"><img loading="lazy" src="assets/content/menu/35.webp" alt="Special Chicken Shawarma" width="402" height="402" decoding="async"></div>
           <h3>Special Chicken Shawarma</h3>
           <p>Flavor-packed chicken shawarma with garlic sauce</p>
           <div class="food-actions">
             <div class="food-price"><strong>Rs. 300</strong><small>per serving</small></div>
-            <button type="button" aria-label="Add Special Chicken Shawarma to cart">Add to Cart</button>
+            <button type="button" aria-label="Add to Cart: Special Chicken Shawarma">Add to Cart</button>
           </div>
         </article>
         <article id="dish-36" class="food" data-group="4" data-id="36" data-price="150" data-unit="serving" hidden>
-          <div class="food-image"><img loading="lazy" src="assets/content/menu/36.webp" alt="Crispy Plain Fries" width="402" height="402"></div>
+          <div class="food-image"><img loading="lazy" src="assets/content/menu/36.webp" alt="Crispy Plain Fries" width="402" height="402" decoding="async"></div>
           <h3>Crispy Plain Fries</h3>
           <p>Golden, crispy fries served hot and fresh</p>
           <select aria-label="Options for Crispy Plain Fries">
@@ -455,43 +456,43 @@ setTimeout(() => { if (!document.body.hasAttribute('data-intro-managed')) docume
           </select><noscript><p>Medium: Rs. 150 / serving · Large: Rs. 200 / serving</p></noscript>
           <div class="food-actions">
             <div class="food-price"><strong>Rs. 150</strong><small>per serving</small></div>
-            <button type="button" aria-label="Add Crispy Plain Fries to cart">Add to Cart</button>
+            <button type="button" aria-label="Add to Cart: Crispy Plain Fries">Add to Cart</button>
           </div>
         </article>
         <article id="dish-37" class="food" data-group="4" data-id="37" data-price="1200" data-unit="dozen" hidden>
-          <div class="food-image"><img loading="lazy" src="assets/content/menu/37.webp" alt="Anaya&#x27;s Special Pizza Bombs" width="402" height="402"></div>
+          <div class="food-image"><img loading="lazy" src="assets/content/menu/37.webp" alt="Anaya&#x27;s Special Pizza Bombs" width="402" height="402" decoding="async"></div>
           <h3>Anaya&#x27;s Special Pizza Bombs</h3>
           <p>Cheesy pizza-stuffed bites, crispy and delicious</p>
           <div class="food-actions">
             <div class="food-price"><strong>Rs. 1,200</strong><small>per dozen</small></div>
-            <button type="button" aria-label="Add Anaya&#x27;s Special Pizza Bombs to cart">Add to Cart</button>
+            <button type="button" aria-label="Add to Cart: Anaya&#x27;s Special Pizza Bombs">Add to Cart</button>
           </div>
         </article>
         <article id="dish-38" class="food" data-group="4" data-id="38" data-price="950" data-unit="dozen" hidden>
-          <div class="food-image"><img loading="lazy" src="assets/content/menu/38.webp" alt="Homemade Chicken &amp; Aloo Cutlets" width="402" height="402"></div>
+          <div class="food-image"><img loading="lazy" src="assets/content/menu/38.webp" alt="Homemade Chicken &amp; Aloo Cutlets" width="402" height="402" decoding="async"></div>
           <h3>Homemade Chicken &amp; Aloo Cutlets</h3>
           <p>Crispy homemade cutlets with chicken &amp; potato</p>
           <div class="food-actions">
             <div class="food-price"><strong>Rs. 950</strong><small>per dozen</small></div>
-            <button type="button" aria-label="Add Homemade Chicken &amp; Aloo Cutlets to cart">Add to Cart</button>
+            <button type="button" aria-label="Add to Cart: Homemade Chicken &amp; Aloo Cutlets">Add to Cart</button>
           </div>
         </article>
         <article id="dish-39" class="food" data-group="4" data-id="39" data-price="480" data-unit="serving" hidden>
-          <div class="food-image"><img loading="lazy" src="assets/content/menu/39.webp" alt="Quarter Broast (Chest)" width="402" height="402"></div>
+          <div class="food-image"><img loading="lazy" src="assets/content/menu/39.webp" alt="Quarter Broast (Chest)" width="402" height="402" decoding="async"></div>
           <h3>Quarter Broast (Chest)</h3>
           <p>Crispy broast chest served with paratha, raita &amp; salad</p>
           <div class="food-actions">
             <div class="food-price"><strong>Rs. 480</strong><small>per serving</small></div>
-            <button type="button" aria-label="Add Quarter Broast (Chest) to cart">Add to Cart</button>
+            <button type="button" aria-label="Add to Cart: Quarter Broast (Chest)">Add to Cart</button>
           </div>
         </article>
         <article id="dish-40" class="food" data-group="4" data-id="40" data-price="400" data-unit="serving" hidden>
-          <div class="food-image"><img loading="lazy" src="assets/content/menu/40.webp" alt="Quarter Broast (Leg)" width="402" height="402"></div>
+          <div class="food-image"><img loading="lazy" src="assets/content/menu/40.webp" alt="Quarter Broast (Leg)" width="402" height="402" decoding="async"></div>
           <h3>Quarter Broast (Leg)</h3>
           <p>Crispy broast leg served with paratha, raita &amp; salad</p>
           <div class="food-actions">
             <div class="food-price"><strong>Rs. 400</strong><small>per serving</small></div>
-            <button type="button" aria-label="Add Quarter Broast (Leg) to cart">Add to Cart</button>
+            <button type="button" aria-label="Add to Cart: Quarter Broast (Leg)">Add to Cart</button>
           </div>
         </article>
         
@@ -499,94 +500,94 @@ setTimeout(() => { if (!document.body.hasAttribute('data-intro-managed')) docume
         
         
         <article id="dish-45" class="food" data-group="6" data-id="45" data-price="2500" data-unit="KG" hidden>
-          <div class="food-image"><img loading="lazy" src="assets/content/menu/45.webp" alt="Anaya&#x27;s Special Matka Rabri Kheer" width="402" height="402"></div>
+          <div class="food-image"><img loading="lazy" src="assets/content/menu/45.webp" alt="Anaya&#x27;s Special Matka Rabri Kheer" width="402" height="402" decoding="async"></div>
           <h3>Anaya&#x27;s Special Matka Rabri Kheer</h3>
           <p>Creamy rice pudding with rabri, served in a traditional clay pot</p>
           <div class="food-actions">
             <div class="food-price"><strong>Rs. 2,500</strong><small>per KG</small></div>
-            <button type="button" aria-label="Add Anaya&#x27;s Special Matka Rabri Kheer to cart">Add to Cart</button>
+            <button type="button" aria-label="Add to Cart: Anaya&#x27;s Special Matka Rabri Kheer">Add to Cart</button>
           </div>
         </article>
         
         <article id="dish-47" class="food" data-group="6" data-id="47" data-price="3000" data-unit="KG" hidden>
-          <div class="food-image"><img loading="lazy" src="assets/content/menu/47.webp" alt="Our Signature Arabic Kunafa" width="496" height="496"></div>
+          <div class="food-image"><img loading="lazy" src="assets/content/menu/47.webp" alt="Our Signature Arabic Kunafa" width="496" height="496" decoding="async"></div>
           <h3>Our Signature Arabic Kunafa</h3>
           <p>Crispy shredded pastry layered with sweet cheese &amp; syrup</p>
           <div class="food-actions">
             <div class="food-price"><strong>Rs. 3,000</strong><small>per KG</small></div>
-            <button type="button" aria-label="Add Our Signature Arabic Kunafa to cart">Add to Cart</button>
+            <button type="button" aria-label="Add to Cart: Our Signature Arabic Kunafa">Add to Cart</button>
           </div>
         </article>
         <article id="dish-48" class="food" data-group="6" data-id="48" data-price="3000" data-unit="KG" hidden>
-          <div class="food-image"><img loading="lazy" src="assets/content/menu/48.webp" alt="Special Shahi Lab-e-Shireen" width="496" height="496"></div>
+          <div class="food-image"><img loading="lazy" src="assets/content/menu/48.webp" alt="Special Shahi Lab-e-Shireen" width="496" height="496" decoding="async"></div>
           <h3>Special Shahi Lab-e-Shireen</h3>
           <p>Royal creamy dessert with fresh fruits &amp; dry fruits</p>
           <div class="food-actions">
             <div class="food-price"><strong>Rs. 3,000</strong><small>per KG</small></div>
-            <button type="button" aria-label="Add Special Shahi Lab-e-Shireen to cart">Add to Cart</button>
+            <button type="button" aria-label="Add to Cart: Special Shahi Lab-e-Shireen">Add to Cart</button>
           </div>
         </article>
         <article id="dish-49" class="food" data-group="7" data-id="49" data-price="150" data-unit="serving" hidden>
-          <div class="food-image"><img loading="lazy" src="assets/content/menu/49.webp" alt="Special Aloo Paratha" width="496" height="496"></div>
+          <div class="food-image"><img loading="lazy" src="assets/content/menu/49.webp" alt="Special Aloo Paratha" width="496" height="496" decoding="async"></div>
           <h3>Special Aloo Paratha</h3>
           <p>Crispy stuffed aloo paratha served with chutney &amp; salad</p>
           <div class="food-actions">
             <div class="food-price"><strong>Rs. 150</strong><small>per serving</small></div>
-            <button type="button" aria-label="Add Special Aloo Paratha to cart">Add to Cart</button>
+            <button type="button" aria-label="Add to Cart: Special Aloo Paratha">Add to Cart</button>
           </div>
         </article>
         <article id="dish-50" class="food" data-group="7" data-id="50" data-price="350" data-unit="serving" hidden>
-          <div class="food-image"><img loading="lazy" src="assets/content/menu/50.webp" alt="Premium Chicken Cheese Paratha" width="496" height="496"></div>
+          <div class="food-image"><img loading="lazy" src="assets/content/menu/50.webp" alt="Premium Chicken Cheese Paratha" width="496" height="496" decoding="async"></div>
           <h3>Premium Chicken Cheese Paratha</h3>
           <p>Loaded chicken &amp; cheese paratha with a crispy finish</p>
           <div class="food-actions">
             <div class="food-price"><strong>Rs. 350</strong><small>per serving</small></div>
-            <button type="button" aria-label="Add Premium Chicken Cheese Paratha to cart">Add to Cart</button>
+            <button type="button" aria-label="Add to Cart: Premium Chicken Cheese Paratha">Add to Cart</button>
           </div>
         </article>
         <article id="dish-51" class="food" data-group="7" data-id="51" data-price="300" data-unit="serving" hidden>
-          <div class="food-image"><img loading="lazy" src="assets/content/menu/51.webp" alt="Egg Vegetable Paratha" width="496" height="496"></div>
+          <div class="food-image"><img loading="lazy" src="assets/content/menu/51.webp" alt="Egg Vegetable Paratha" width="496" height="496" decoding="async"></div>
           <h3>Egg Vegetable Paratha</h3>
           <p>Flaky paratha stuffed with egg &amp; fresh vegetables</p>
           <div class="food-actions">
             <div class="food-price"><strong>Rs. 300</strong><small>per serving</small></div>
-            <button type="button" aria-label="Add Egg Vegetable Paratha to cart">Add to Cart</button>
+            <button type="button" aria-label="Add to Cart: Egg Vegetable Paratha">Add to Cart</button>
           </div>
         </article>
         <article id="dish-52" class="food" data-group="7" data-id="52" data-price="330" data-unit="serving" hidden>
-          <div class="food-image"><img loading="lazy" src="assets/content/menu/52.webp" alt="Chicken Vegetable Paratha" width="500" height="500"></div>
+          <div class="food-image"><img loading="lazy" src="assets/content/menu/52.webp" alt="Chicken Vegetable Paratha" width="500" height="500" decoding="async"></div>
           <h3>Chicken Vegetable Paratha</h3>
           <p>Hearty paratha packed with chicken &amp; mixed vegetables</p>
           <div class="food-actions">
             <div class="food-price"><strong>Rs. 330</strong><small>per serving</small></div>
-            <button type="button" aria-label="Add Chicken Vegetable Paratha to cart">Add to Cart</button>
+            <button type="button" aria-label="Add to Cart: Chicken Vegetable Paratha">Add to Cart</button>
           </div>
         </article>
         <article id="dish-53" class="food" data-group="7" data-id="53" data-price="300" data-unit="serving" hidden>
-          <div class="food-image"><img loading="lazy" src="assets/content/menu/53.webp" alt="Arbi Paratha" width="500" height="500"></div>
+          <div class="food-image"><img loading="lazy" src="assets/content/menu/53.webp" alt="Arbi Paratha" width="500" height="500" decoding="async"></div>
           <h3>Arbi Paratha</h3>
           <p>Crispy paratha stuffed with spiced arbi (taro root)</p>
           <div class="food-actions">
             <div class="food-price"><strong>Rs. 300</strong><small>per serving</small></div>
-            <button type="button" aria-label="Add Arbi Paratha to cart">Add to Cart</button>
+            <button type="button" aria-label="Add to Cart: Arbi Paratha">Add to Cart</button>
           </div>
         </article>
         <article id="dish-54" class="food" data-group="7" data-id="54" data-price="60" data-unit="serving" hidden>
-          <div class="food-image"><img loading="lazy" src="assets/content/menu/54.webp" alt="Crispy Poori Paratha" width="500" height="500"></div>
+          <div class="food-image"><img loading="lazy" src="assets/content/menu/54.webp" alt="Crispy Poori Paratha" width="500" height="500" decoding="async"></div>
           <h3>Crispy Poori Paratha</h3>
           <p>Flaky, crispy layered paratha with a golden crunch</p>
           <div class="food-actions">
             <div class="food-price"><strong>Rs. 60</strong><small>per serving</small></div>
-            <button type="button" aria-label="Add Crispy Poori Paratha to cart">Add to Cart</button>
+            <button type="button" aria-label="Add to Cart: Crispy Poori Paratha">Add to Cart</button>
           </div>
         </article>
         <article id="dish-55" class="food" data-group="7" data-id="55" data-price="30" data-unit="serving" hidden>
-          <div class="food-image"><img loading="lazy" src="assets/content/menu/55.webp" alt="Ghar Ki Tawa Chapati" width="500" height="500"></div>
+          <div class="food-image"><img loading="lazy" src="assets/content/menu/55.webp" alt="Ghar Ki Tawa Chapati" width="500" height="500" decoding="async"></div>
           <h3>Ghar Ki Tawa Chapati</h3>
           <p>Soft, homemade-style chapati fresh off the tawa</p>
           <div class="food-actions">
             <div class="food-price"><strong>Rs. 30</strong><small>per serving</small></div>
-            <button type="button" aria-label="Add Ghar Ki Tawa Chapati to cart">Add to Cart</button>
+            <button type="button" aria-label="Add to Cart: Ghar Ki Tawa Chapati">Add to Cart</button>
           </div>
         </article>
       </div>
@@ -627,42 +628,42 @@ setTimeout(() => { if (!document.body.hasAttribute('data-intro-managed')) docume
     <h2 id="occasions-title">Made for <em>Every Occasion</em></h2>
     <div class="occasion-grid">
       <article class="occasion">
-        <img src="assets/content/images/occasion-0.webp" alt="Family members passing a bowl of chicken biryani" width="506" height="506" loading="lazy">
+        <img src="assets/content/images/occasion-0.webp" alt="Family members passing a bowl of chicken biryani" width="506" height="506" loading="lazy" decoding="async">
         <h3><button type="button" aria-expanded="false" aria-controls="occasion-0">Family Gatherings</button></h3>
         <div class="occasion-detail" id="occasion-0" aria-hidden="true">
           <p>For the Sunday lunch that turns into dinner, start with a big handi of biryani to pass around.</p>
         </div>
       </article>
       <article class="occasion">
-        <img src="assets/content/images/occasion-1.webp" alt="A chocolate cake with lit candles and a platter of samosas" width="506" height="506" loading="lazy">
+        <img src="assets/content/images/occasion-1.webp" alt="A chocolate cake with lit candles and a platter of samosas" width="506" height="506" loading="lazy" decoding="async">
         <h3><button type="button" aria-expanded="false" aria-controls="occasion-1">Birthday Parties</button></h3>
         <div class="occasion-detail" id="occasion-1" aria-hidden="true">
           <p>Serve tandoori chicken and biryani before the candles are lit. Save a little room for cake.</p>
         </div>
       </article>
       <article class="occasion">
-        <img src="assets/content/images/occasion-2.webp" alt="Biryani and raita on an office lunch table" width="506" height="506" loading="lazy">
+        <img src="assets/content/images/occasion-2.webp" alt="Biryani and raita on an office lunch table" width="506" height="506" loading="lazy" decoding="async">
         <h3><button type="button" aria-expanded="false" aria-controls="occasion-2">Office Lunches</button></h3>
         <div class="occasion-detail" id="occasion-2" aria-hidden="true">
           <p>Bring the team together over lunch. Share your headcount and lunch break time with Ammi.</p>
         </div>
       </article>
       <article class="occasion">
-        <img src="assets/content/images/occasion-3.webp" alt="Chicken karahi and naan under marigold garlands" width="506" height="506" loading="lazy">
+        <img src="assets/content/images/occasion-3.webp" alt="Chicken karahi and naan under marigold garlands" width="506" height="506" loading="lazy" decoding="async">
         <h3><button type="button" aria-expanded="false" aria-controls="occasion-3">Dawat &amp; Celebrations</button></h3>
         <div class="occasion-detail" id="occasion-3" aria-hidden="true">
           <p>Pair chicken karahi with fragrant biryani for a full table, with plenty for second helpings.</p>
         </div>
       </article>
       <article class="occasion">
-        <img src="assets/content/images/occasion-4.webp" alt="Friends raising glasses of lemonade over tandoori chicken" width="506" height="506" loading="lazy">
+        <img src="assets/content/images/occasion-4.webp" alt="Friends raising glasses of lemonade over tandoori chicken" width="506" height="506" loading="lazy" decoding="async">
         <h3><button type="button" aria-expanded="false" aria-controls="occasion-4">Friends’ Get-Togethers</button></h3>
         <div class="occasion-detail" id="occasion-4" aria-hidden="true">
           <p>Put a platter of tandoori chicken in the middle and let everyone help themselves between stories.</p>
         </div>
       </article>
       <article class="occasion">
-        <img src="assets/content/images/occasion-5.webp" alt="A bowl of kheer beside roses and a glowing lantern" width="506" height="506" loading="lazy">
+        <img src="assets/content/images/occasion-5.webp" alt="A bowl of kheer beside roses and a glowing lantern" width="506" height="506" loading="lazy" decoding="async">
         <h3><button type="button" aria-expanded="false" aria-controls="occasion-5">Special Occasions</button></h3>
         <div class="occasion-detail" id="occasion-5" aria-hidden="true">
           <p>Mark a milestone with a family favourite. Tell Ammi which dish would make the day special.</p>
@@ -675,7 +676,7 @@ setTimeout(() => { if (!document.body.hasAttribute('data-intro-managed')) docume
   <section class="custom-dish" aria-labelledby="custom-title">
     <div class="custom-panel">
       <img src="assets/content/images/custom-handi.webp" width="1100" height="880" loading="lazy"
-           alt="Illustration of a steaming copper handi beside an open handwritten recipe book">
+           alt="Illustration of a steaming copper handi beside an open handwritten recipe book" decoding="async">
       <div class="custom-copy">
         <p class="menu-kicker">Custom orders</p>
         <h2 id="custom-title">Have something <em>else in mind?</em></h2>
@@ -689,32 +690,32 @@ setTimeout(() => { if (!document.body.hasAttribute('data-intro-managed')) docume
     <h2 id="guide-title">Before <em>you order.</em></h2>
     <ul class="guide-list">
       <li>
-        <img src="assets/content/images/order-guide-0.webp" alt="" width="232" height="232" loading="lazy">
+        <img src="assets/content/images/order-guide-0.webp" alt="" width="232" height="232" loading="lazy" decoding="async">
         <h3>Order quantities</h3>
         <p>Choose the quantities you need. Prices are shown per KG, dozen, serving or listed portion.</p>
       </li>
       <li>
-        <img src="assets/content/images/order-guide-1.webp" alt="" width="232" height="232" loading="lazy">
+        <img src="assets/content/images/order-guide-1.webp" alt="" width="232" height="232" loading="lazy" decoding="async">
         <h3>Advance booking</h3>
         <p>Share your date and serving time early so Ammi can check her kitchen schedule.</p>
       </li>
       <li>
-        <img src="assets/content/images/order-guide-2.webp" alt="" width="232" height="232" loading="lazy">
+        <img src="assets/content/images/order-guide-2.webp" alt="" width="232" height="232" loading="lazy" decoding="async">
         <h3>Karachi delivery</h3>
         <p>We deliver across Karachi. Send your address and a nearby landmark for a delivery quote.</p>
       </li>
       <li>
-        <img src="assets/content/images/order-guide-3.webp" alt="" width="232" height="232" loading="lazy">
+        <img src="assets/content/images/order-guide-3.webp" alt="" width="232" height="232" loading="lazy" decoding="async">
         <h3>Spice preferences</h3>
         <p>Tell Ammi who likes it mild and who likes extra heat. She’ll check what she can adjust.</p>
       </li>
       <li>
-        <img src="assets/content/images/order-guide-4.webp" alt="" width="232" height="232" loading="lazy">
+        <img src="assets/content/images/order-guide-4.webp" alt="" width="232" height="232" loading="lazy" decoding="async">
         <h3>Payment</h3>
         <p>Check the total, including delivery, and agree with Ammi on how and when to pay.</p>
       </li>
       <li>
-        <img src="assets/content/images/order-guide-5.webp" alt="" width="232" height="232" loading="lazy">
+        <img src="assets/content/images/order-guide-5.webp" alt="" width="232" height="232" loading="lazy" decoding="async">
         <h3>Order confirmation</h3>
         <p>Review your dishes, quantities and delivery time, then wait for Ammi’s confirmation on WhatsApp.</p>
       </li>

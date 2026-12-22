@@ -29,3 +29,23 @@ RewriteRule ^([A-Za-z0-9_/-]+)$ $1.html [L]
 <IfModule mod_headers.c>
     Header always set X-Robots-Tag "noindex, nofollow"
 </IfModule>
+
+# Compress text responses when the hosting server supports mod_deflate.
+<IfModule mod_deflate.c>
+    <IfModule mod_filter.c>
+        AddOutputFilterByType DEFLATE text/html text/plain text/css text/javascript application/javascript application/json application/manifest+json application/xml text/xml image/svg+xml
+    </IfModule>
+</IfModule>
+
+# Revalidate source files so future deployments reach returning visitors.
+<IfModule mod_headers.c>
+    <FilesMatch "\.(css|js)$">
+        Header set Cache-Control "public, max-age=0, must-revalidate"
+    </FilesMatch>
+    <FilesMatch "\.(webp|png|jpe?g|svg|ico|woff2?|mp4)$">
+        Header set Cache-Control "public, max-age=86400, must-revalidate"
+    </FilesMatch>
+    <FilesMatch "\.(html|xml|txt|webmanifest)$">
+        Header set Cache-Control "no-cache"
+    </FilesMatch>
+</IfModule>
