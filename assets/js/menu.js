@@ -65,8 +65,8 @@ showDishes();
 
 // Rebuild prices from the current menu, never from saved cart data.
 const products = new Map();
-const prices = value => 'Rs. ' + value;
-const storageKey = 'anaya-menu-cart-v1';
+const prices = value => 'Rs. ' + value.toLocaleString('en-PK', {maximumFractionDigits: 2});
+const storageKey = 'anaya-menu-cart-v2';
 const dialog = document.querySelector('#cart');
 const cartButton = document.querySelector('#view-cart');
 const cartItems = document.querySelector('#cart-items');
@@ -85,7 +85,7 @@ for (const card of foods) {
       label = name.replace('Chicken / Beef ', '').replace(/ \([^)]*\/[^)]*\)$/, '') + ' — ' + variant;
     }
     products.set(card.dataset.id + '-' + index, {
-      label, price: Number(option.dataset.price), image: card.querySelector('img').src
+      label, unit: card.dataset.unit, price: Number(option.dataset.price), image: card.querySelector('img').src
     });
   });
   function selectProduct() {
@@ -112,31 +112,45 @@ function readCart() {
   try {
     const entries = JSON.parse(localStorage.getItem(storageKey) || '[]');
     return new Map(entries.filter(([key, qty]) =>
-      products.has(key) && Number.isSafeInteger(qty) && qty > 0));
+      products.has(key) && validQuantity(qty, products.get(key).unit)));
   } catch {
     return new Map();
   }
 }
 
+function validQuantity(quantity, unit) {
+  return Number.isFinite(quantity) && quantity > 0 &&
+    (unit === 'KG' ? Number.isSafeInteger(Math.round(quantity * 1000)) && quantity === Math.round(quantity * 1000) / 1000 : Number.isSafeInteger(quantity));
+}
+
 let cart = readCart();
-function changeQuantity(key, delta) {
-  const quantity = (cart.get(key) || 0) + delta;
-  if (delta === 0 || quantity <= 0) cart.delete(key);
-  else cart.set(key, quantity);
+function setQuantity(key, quantity, remove = false) {
+  if (remove) cart.delete(key);
+  else if (validQuantity(quantity, products.get(key).unit)) cart.set(key, quantity);
   try { localStorage.setItem(storageKey, JSON.stringify([...cart])); } catch {}
   renderCart();
 }
+function changeQuantity(key, delta) {
+  const quantity = Math.round(((cart.get(key) || 0) + delta) * 1000) / 1000;
+  setQuantity(key, quantity, delta === 0 || quantity <= 0);
+}
+
+function quantityLabel(quantity, unit) {
+  if (unit === 'portion') return quantity + ' × (500 g + 12 eggs)';
+  if (unit === 'serving' || unit === 'paya') return quantity + ' ' + (quantity === 1 ? unit : unit === 'paya' ? 'payas' : 'servings');
+  return quantity + ' ' + unit;
+}
 
 function renderCart() {
-  let count = 0;
+  const count = cart.size;
   let total = 0;
   const lines = ['Hello Ammi! I’d like to order:', ''];
   const previous = new Map([...cartItems.children].map(row => [row.dataset.key, row]));
   for (const [key, quantity] of cart) {
-    const {label, price, image} = products.get(key);
-    count += quantity;
-    total += price * quantity;
-    lines.push(quantity + ' × ' + label + ' = ' + prices(price * quantity));
+    const {label, price, image, unit} = products.get(key);
+    const lineTotal = Math.round(price * quantity * 100) / 100;
+    total += lineTotal;
+    lines.push(label + ' — ' + quantityLabel(quantity, unit) + ' = ' + prices(lineTotal));
     let row = previous.get(key);
     previous.delete(key);
     if (!row) {
@@ -150,9 +164,14 @@ function renderCart() {
       }
       cartItems.append(row);
     }
-    row.querySelector('span').textContent = quantity;
-    row.querySelector('strong').textContent = prices(price * quantity);
-    row.querySelector('[data-change="-1"]').disabled = quantity === 1;
+    const input = row.querySelector('input');
+    input.value = quantity;
+    input.step = unit === 'KG' ? 'any' : '1';
+    input.inputMode = unit === 'KG' ? 'decimal' : 'numeric';
+    input.setAttribute('aria-label', 'Quantity of ' + label + ' (' + unit + ')');
+    row.querySelector('.cart-unit').textContent = unit === 'portion' ? '500 g + 12 eggs per portion' : 'Quantity in ' + (unit === 'serving' ? 'servings' : unit === 'paya' ? 'payas' : unit);
+    row.querySelector('strong').textContent = prices(lineTotal);
+    row.querySelector('[data-change="-1"]').disabled = quantity <= 1;
   }
   previous.forEach(row => row.remove());
   cartButton.hidden = count === 0;
@@ -167,6 +186,12 @@ function renderCart() {
 cartItems.addEventListener('click', event => {
   const button = event.target.closest('[data-change]');
   if (button) changeQuantity(button.closest('.cart-line').dataset.key, Number(button.dataset.change));
+});
+cartItems.addEventListener('change', event => {
+  const input = event.target.closest('input');
+  if (!input) return;
+  const key = input.closest('.cart-line').dataset.key;
+  setQuantity(key, input.valueAsNumber);
 });
 cartButton.addEventListener('click', () => dialog.showModal());
 dialog.querySelector('header button').addEventListener('click', () => dialog.close());
